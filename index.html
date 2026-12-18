@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taman Belajar Ceria - Anak TK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>🎈 Taman Belajar Ceria 🎈</h1>
+  <p class="subtitle">Pilih materi dan klik kotaknya untuk mendengar suara!</p>
+
+  <div class="menu">
+    <button class="btn-menu bg-huruf" onclick="tampilSection('huruf')">🔤 Huruf A-Z</button>
+    <button class="btn-menu bg-angka" onclick="tampilSection('angka')">🔢 Angka 1-10</button>
+    <button class="btn-menu bg-warna" onclick="tampilSection('warna')">🎨 Warna</button>
+  </div>
+
+  <div class="container">
+    <div id="preview">Klik salah satu tombol di bawah ya! 👇</div>
+
+    <!-- Bagian Huruf -->
+    <div id="sec-huruf" class="grid"></div>
+
+    <!-- Bagian Angka -->
+    <div id="sec-angka" class="grid hidden"></div>
+
+    <!-- Bagian Warna -->
+    <div id="sec-warna" class="grid hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
