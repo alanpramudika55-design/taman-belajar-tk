@@ -21,7 +21,7 @@ function bicara(teks) {
   window.speechSynthesis.cancel();
   const ucapan = new SpeechSynthesisUtterance(teks);
   ucapan.lang = 'id-ID';
-  ucapan.rate = 0.85;
+  ucapan.rate = 0.95;
   ucapan.pitch = 1.2;
   window.speechSynthesis.speak(ucapan);
 }
@@ -91,6 +91,18 @@ const dataHewan = [
   { nama: 'Ular', e: '🐍', suara: 'Sssst, sssst!', fileSuara: 'audio/audioular.mp3', warna: '#7bed9f' },
   { nama: 'Monyet', e: '🐒', suara: 'Uuu, aaa, uuu, aaa!', fileSuara: 'audio/audiomonyet.mp3', warna: '#eccc68' }
 ];
+const dataBuah = [
+  { nama: 'Apel', e: '🍎', warna: '#ff6b81', rasa: 'Manis & renyah' },
+  { nama: 'Pisang', e: '🍌', warna: '#feca57', rasa: 'Manis & lembut' },
+  { nama: 'Jeruk', e: '🍊', warna: '#ff9f43', rasa: 'Segar & manis' },
+  { nama: 'Anggur', e: '🍇', warna: '#9b59b6', rasa: 'Manis & kecil' },
+  { nama: 'Semangka', e: '🍉', warna: '#2ed573', rasa: 'Segar & berair' },
+  { nama: 'Stroberi', e: '🍓', warna: '#ff4757', rasa: 'Manis & sedikit asam' },
+  { nama: 'Mangga', e: '🥭', warna: '#ffa502', rasa: 'Harum & manis' },
+  { nama: 'Nanas', e: '🍍', warna: '#eccc68', rasa: 'Segar & kuning' },
+  { nama: 'Alpukat', e: '🥑', warna: '#7bed9f', rasa: 'Lembut & sehat' },
+  { nama: 'Ceri', e: '🍒', warna: '#ff6b81', rasa: 'Merah & imut' }
+];
 
 // ==========================================
 // 3. DAFTAR 30 MATERI & MINI-GAME
@@ -100,11 +112,11 @@ const daftar30Hari = [
   { hari: 1, id: 'huruf', judul: 'Huruf A-Z', emoji: '🔤', warna: '#ff6b81', status: 'aktif', baru: false },
   { hari: 2, id: 'angka', judul: 'Angka 1-10', emoji: '🔢', warna: '#1e90ff', status: 'aktif', baru: false },
   { hari: 3, id: 'warna', judul: 'Mengenal Warna', emoji: '🎨', warna: '#2ed573', status: 'aktif', baru: false },
-  { hari: 4, id: 'hewan', judul: 'Suara Hewan', emoji: '🦁', warna: '#ffa502', status: 'aktif', baru: true },
-  { hari: 5, id: 'buah', judul: 'Buah Segar', emoji: '🍉', warna: '#ff4757', status: 'segera' },
-  { hari: 6, id: 'sayur', judul: 'Sayuran Sehat', emoji: '🥕', warna: '#2ed573', status: 'segera' },
-  { hari: 7, id: 'bentuk', judul: 'Bentuk Geometri', emoji: '🔺', warna: '#9b59b6', status: 'segera' },
-  { hari: 8, id: 'transportasi', judul: 'Kendaraan', emoji: '🚗', warna: '#1e90ff', status: 'segera' },
+  { hari: 4, id: 'hewan', judul: 'Suara Hewan', emoji: '🦁', warna: '#ffa502', status: 'aktif', baru: false },
+  { hari: 5, id: 'memori_hewan', judul: 'Game Memori', emoji: '🧠', warna: '#2ed573', status: 'aktif', baru: false },
+  { hari: 6, id: 'game_warna', judul: 'Tebak Warna', emoji: '🎯', warna: '#ff4757', status: 'aktif', baru: false },
+  { hari: 7, id: 'buah', judul: 'Buah Segar', emoji: '🍎', warna: '#ff9f43', status: 'aktif', baru: false },
+  { hari: 8, id: 'hitung_buah', judul: 'Hitung Buah', emoji: '🔢', warna: '#2ed573', status: 'aktif', baru: true },
   { hari: 9, id: 'anggota_tubuh', judul: 'Anggota Tubuh', emoji: '🖐️', warna: '#ff9ff3', status: 'segera' },
   { hari: 10, id: 'memori_hewan', judul: 'Game Memori', emoji: '🧠', warna: '#2ed573', status: 'segera' },
   { hari: 11, id: 'tebak_huruf', judul: 'Tebak Huruf', emoji: '❓', warna: '#ff6b81', status: 'segera' },
@@ -170,13 +182,52 @@ function bukaMateri(item) {
   document.getElementById('view-game').classList.remove('hidden');
   document.getElementById('game-judul').textContent = `Hari ${item.hari}: ${item.judul}`;
   elGameArea.innerHTML = '';
-  elPreview.innerHTML = `Yuk belajar <b>${item.judul}</b>!`;
-  bicara(`Yuk belajar ${item.judul}`);
+   elGameArea.className = 'grid-konten';
+    elPreview.innerHTML = `Yuk belajar <b>${item.judul}</b>!`;
+  if (item.id !== 'game_warna' && item.id !== 'memori_hewan') {
+    bicara(`Yuk belajar ${item.judul}`);
+  }
+
 
    if (item.id === 'huruf') renderHuruf();
   else if (item.id === 'angka') renderAngka();
   else if (item.id === 'warna') renderWarna();
   else if (item.id === 'hewan') renderHewan();
+
+    if (item.id === 'huruf') renderHuruf();
+  else if (item.id === 'angka') renderAngka();
+  else if (item.id === 'warna') renderWarna();
+  else if (item.id === 'hewan') renderHewan();
+  else if (item.id === 'memori_hewan') renderMemori();
+
+    if (item.id === 'huruf') renderHuruf();
+  else if (item.id === 'angka') renderAngka();
+  else if (item.id === 'warna') renderWarna();
+  else if (item.id === 'hewan') renderHewan();
+  else if (item.id === 'memori_hewan') renderMemori();
+  else if (item.id === 'game_warna') renderTebakWarna();
+
+    if (item.id === 'huruf') renderHuruf();
+  else if (item.id === 'angka') renderAngka();
+  else if (item.id === 'warna') renderWarna();
+  else if (item.id === 'hewan') renderHewan();
+  else if (item.id === 'memori_hewan') renderMemori();
+  else if (item.id === 'game_warna') renderTebakWarna();
+  else if (item.id === 'buah') renderBuah();
+
+    elPreview.innerHTML = `Yuk belajar <b>${item.judul}</b>!`;
+  if (item.id !== 'game_warna' && item.id !== 'memori_hewan' && item.id !== 'hitung_buah') {
+    bicara(`Yuk belajar ${item.judul}`);
+  }
+
+  if (item.id === 'huruf') renderHuruf();
+  else if (item.id === 'angka') renderAngka();
+  else if (item.id === 'warna') renderWarna();
+  else if (item.id === 'hewan') renderHewan();
+  else if (item.id === 'memori_hewan') renderMemori();
+  else if (item.id === 'game_warna') renderTebakWarna();
+  else if (item.id === 'buah') renderBuah();
+  else if (item.id === 'hitung_buah') renderHitungBuah();
 
 }
 
@@ -240,6 +291,151 @@ function renderHewan() {
 }
 
 // ==========================================
+// MINI-GAME: MEMORI HEWAN (HARI 5)
+// ==========================================
+function renderMemori() {
+  elGameArea.innerHTML = ''; // <-- Tambahkan baris ini agar grid lama dibersihkan dulu!
+  elGameArea.className = '';
+  elPreview.innerHTML = 'Cari <b>2 gambar hewan</b> yang sama ya! 👇';
+  bicara('Ayo cari dua gambar hewan yang sama!');
+  
+  // ... sisa kode renderMemori kamu tetap sama ...
+
+  // Ambil 6 hewan pertama = 12 kartu (6 pasang)
+  const pilihan = dataHewan.slice(0, 6);
+  const kartuAcak = [...pilihan, ...pilihan].sort(() => Math.random() - 0.5);
+
+  let pertama = null;
+  let kedua = null;
+  let kunci = false;
+  let pasangCocok = 0;
+
+  const grid = document.createElement('div');
+  grid.className = 'grid-memori';
+
+  kartuAcak.forEach((hewan) => {
+    const card = document.createElement('div');
+    card.className = 'memori-card tutup';
+    card.textContent = '❓';
+    card.dataset.nama = hewan.nama;
+
+    card.onclick = () => {
+      if (kunci || card.classList.contains('buka') || card.classList.contains('cocok')) return;
+
+      // Buka kartu
+      card.classList.remove('tutup');
+      card.classList.add('buka');
+      card.textContent = hewan.e;
+
+      if (!pertama) {
+        pertama = card;
+        return;
+      }
+
+      kedua = card;
+      kunci = true;
+
+      if (pertama.dataset.nama === kedua.dataset.nama) {
+        // Cocok!
+        pertama.classList.add('cocok');
+        kedua.classList.add('cocok');
+        elPreview.innerHTML = `Hebat! Kamu menemukan pasangan <b>${hewan.nama}</b> ${hewan.e}`;
+        bicara(`Hebat! ${hewan.nama}!`);
+        pasangCocok++;
+
+        pertama = null;
+        kedua = null;
+        kunci = false;
+
+        if (pasangCocok === pilihan.length) {
+          setTimeout(() => klaimBintang(), 600);
+        }
+      } else {
+        // Belum cocok, tutup kembali
+        elPreview.innerHTML = 'Belum sama nih, coba lagi ya! 😊';
+        setTimeout(() => {
+          pertama.classList.remove('buka');
+          pertama.classList.add('tutup');
+          pertama.textContent = '❓';
+
+          kedua.classList.remove('buka');
+          kedua.classList.add('tutup');
+          kedua.textContent = '❓';
+
+          pertama = null;
+          kedua = null;
+          kunci = false;
+        }, 850);
+      }
+    };
+
+    grid.appendChild(card);
+  });
+
+  elGameArea.appendChild(grid);
+
+  const btnUlang = document.createElement('button');
+  btnUlang.className = 'btn-ulang-memori';
+  btnUlang.textContent = '🔄 Acak Ulang Kartu';
+  btnUlang.onclick = () => {
+    elGameArea.innerHTML = '';
+    renderMemori();
+  };
+  elGameArea.appendChild(btnUlang);
+}
+
+// ==========================================
+// MATERI: BUAH SEGAR (HARI 7)
+// ==========================================
+// ==========================================
+// MATERI: BUAH SEGAR (VERSI 3D MENARIK)
+// ==========================================
+function renderBuah() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = '';
+  elPreview.innerHTML = 'Ayo klik semua buah untuk tahu nama & rasanya! 😋';
+
+  const grid = document.createElement('div');
+  grid.className = 'grid-buah';
+
+  const sudahDiklik = new Set();
+
+  dataBuah.forEach(buah => {
+    const card = document.createElement('div');
+    card.className = 'buah-card';
+    card.style.setProperty('--warna-buah', buah.warna);
+        card.innerHTML = `
+      <span class="emoji-buah">${buah.e}</span>
+      <div class="teks-buah">
+        <div class="nama-buah">${buah.nama}</div>
+        <div class="info-buah" style="background:${buah.warna}25; color:#2f3542;">${buah.rasa}</div>
+      </div>
+    `;
+
+
+    card.onclick = () => {
+      // Picu ulang animasi lompat setiap kali diklik
+      card.classList.remove('diklik');
+      void card.offsetWidth;
+      card.classList.add('diklik', 'sudah-dicek');
+
+      elPreview.innerHTML = `${buah.e} Ini buah <b>${buah.nama}</b> — rasanya ${buah.rasa.toLowerCase()}!`;
+      bicara(`Ini buah ${buah.nama}. Rasanya ${buah.rasa}`);
+      sudahDiklik.add(buah.nama);
+
+      if (sudahDiklik.size === dataBuah.length) {
+        setTimeout(() => klaimBintang(), 1500);
+      }
+    };
+
+    grid.appendChild(card);
+  });
+
+  elGameArea.appendChild(grid);
+}
+
+
+// ==========================================
 // 6. NAVIGASI & POPUP BINTANG
 // ==========================================
 function kembaliKeBeranda() {
@@ -273,3 +469,194 @@ function tutupPopup() {
 
 // Jalankan pertama kali
 renderBeranda();
+
+// ==========================================
+// MINI-GAME: TEBAK WARNA (HARI 6)
+// ==========================================
+function renderTebakWarna() {
+  elGameArea.className = '';
+  const totalRonde = 5;
+  let ronde = 1;
+  let skor = 0;
+
+  function buatRonde() {
+    elGameArea.innerHTML = '';
+
+    // Acak warna & pilih 1 jawaban benar + 3 pengecoh
+    const acak = [...dataWarna].sort(() => Math.random() - 0.5);
+    const pilihan = acak.slice(0, 4);
+    const jawaban = pilihan[Math.floor(Math.random() * pilihan.length)];
+
+    elPreview.innerHTML = `Ronde <b>${ronde}/${totalRonde}</b> — Mana warna <b>${jawaban.w}</b>?`;
+    bicara(`Yang mana warna ${jawaban.w}?`);
+
+    const infoBox = document.createElement('div');
+    infoBox.className = 'soal-warna-box';
+    infoBox.innerHTML = `
+      <div class="teks-soal">Klik warna <span style="color:${jawaban.kode}; text-decoration:underline;">${jawaban.w}</span>!</div>
+      <div class="skor-mini">⭐ Benar: ${skor} / ${totalRonde}</div>
+    `;
+    elGameArea.appendChild(infoBox);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid-tebak-warna';
+
+    let kunci = false;
+    pilihan.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'btn-pilih-warna';
+      btn.style.backgroundColor = item.kode;
+      btn.setAttribute('aria-label', item.w);
+
+      btn.onclick = () => {
+        if (kunci) return;
+
+        if (item.w === jawaban.w) {
+          kunci = true;
+          skor++;
+          btn.classList.add('benar');
+          elPreview.innerHTML = `Yeay benar! Itu warna <b>${jawaban.w}</b>! 🎉`;
+          bicara(`Benar! Itu warna ${jawaban.w}!`);
+
+          setTimeout(() => {
+            if (ronde < totalRonde) {
+              ronde++;
+              buatRonde();
+            } else {
+              klaimBintang();
+            }
+          }, 2000);
+        } else {
+          btn.classList.add('salah');
+          elPreview.innerHTML = `Itu warna <b>${item.w}</b>, coba cari warna <b>${jawaban.w}</b> ya! 😊`;
+          bicara(`Bukan, itu warna ${item.w}. Coba lagi ya!`);
+        }
+      };
+
+      grid.appendChild(btn);
+    });
+
+    elGameArea.appendChild(grid);
+  }
+
+  buatRonde();
+}
+// ==========================================
+// MINI-GAME: HITUNG BUAH (VERSI BESAR & INTERAKTIF)
+// ==========================================
+function renderHitungBuah() {
+  elGameArea.className = '';
+  const totalRonde = 5;
+  let ronde = 1;
+  let skor = 0;
+
+  function buatRonde() {
+    elGameArea.innerHTML = '';
+
+    // Pilih buah acak & jumlah 1 sampai 10
+    const buah = dataBuah[Math.floor(Math.random() * dataBuah.length)];
+    const jumlahBenar = Math.floor(Math.random() * 10) + 1;
+
+    // 3 pilihan angka unik (1 benar + 2 pengecoh)
+    const setPilihan = new Set([jumlahBenar]);
+    while (setPilihan.size < 3) {
+      const selisih = Math.floor(Math.random() * 5) - 2;
+      const kandidat = jumlahBenar + selisih;
+      if (kandidat >= 1 && kandidat <= 10) {
+        setPilihan.add(kandidat);
+      }
+    }
+    const pilihanAngka = [...setPilihan].sort(() => Math.random() - 0.5);
+
+    const bintangPenuh = '⭐'.repeat(skor);
+    const bintangKosong = '⚪'.repeat(totalRonde - skor);
+
+    elPreview.innerHTML = `Ronde <b>${ronde}/${totalRonde}</b> — Klik buahnya untuk menghitung bersama!`;
+    bicara(`Ada berapa buah ${buah.nama}? Ayo kita hitung bersama!`);
+
+    // Kotak soal
+    const infoBox = document.createElement('div');
+    infoBox.className = 'soal-hitung-box';
+    infoBox.innerHTML = `
+      <div class="bar-bintang-ronde">${bintangPenuh}${bintangKosong}</div>
+      <div class="teks-soal">Ada berapa buah <b>${buah.nama}</b> di bawah ini?</div>
+      <button class="btn-dengar-lagi" id="btn-ulang-hitung">🔊 Dengar Lagi</button>
+    `;
+    elGameArea.appendChild(infoBox);
+
+    infoBox.querySelector('#btn-ulang-hitung').onclick = () => {
+      bicara(`Ada berapa buah ${buah.nama}?`);
+    };
+
+    // Area buah interaktif (bisa diklik satu per satu untuk berhitung!)
+    const areaBuah = document.createElement('div');
+    areaBuah.className = 'area-buah-hitung';
+    let hitunganSaatIni = 0;
+
+    for (let i = 0; i < jumlahBenar; i++) {
+      const span = document.createElement('span');
+      span.className = 'item-buah-hitung';
+      span.style.animationDelay = `${i * 0.06}s`;
+      span.textContent = buah.e;
+
+      span.onclick = () => {
+        if (!span.classList.contains('sudah-dihitung')) {
+          hitunganSaatIni++;
+          span.classList.add('sudah-dihitung');
+          span.setAttribute('data-urutan', hitunganSaatIni);
+          bicara(`${hitunganSaatIni}`);
+        } else {
+          const angkaUrutan = span.getAttribute('data-urutan');
+          bicara(`${angkaUrutan}`);
+        }
+      };
+
+      areaBuah.appendChild(span);
+    }
+    elGameArea.appendChild(areaBuah);
+
+    // 3 Tombol angka besar 3D
+    const gridAngka = document.createElement('div');
+    gridAngka.className = 'grid-pilihan-angka';
+
+    let kunci = false;
+    pilihanAngka.forEach(angka => {
+      const btn = document.createElement('button');
+      btn.className = 'btn-angka-hitung';
+      btn.textContent = angka;
+
+      btn.onclick = () => {
+        if (kunci) return;
+
+        if (angka === jumlahBenar) {
+          kunci = true;
+          skor++;
+          btn.classList.add('benar');
+          elPreview.innerHTML = `Yeay benar! Ada <b>${jumlahBenar}</b> buah ${buah.nama}! 🎉`;
+          bicara(`Hebat! Ada ${jumlahBenar} buah ${buah.nama}!`);
+
+          setTimeout(() => {
+            if (ronde < totalRonde) {
+              ronde++;
+              buatRonde();
+            } else {
+              klaimBintang();
+            }
+          }, 2000);
+        } else {
+          btn.classList.remove('salah');
+          void btn.offsetWidth;
+          btn.classList.add('salah');
+          elPreview.innerHTML = `Belum tepat, coba klik buahnya satu per satu ya! 😊`;
+          bicara(`Belum tepat, ayo hitung lagi ya!`);
+        }
+      };
+
+      gridAngka.appendChild(btn);
+    });
+
+    elGameArea.appendChild(gridAngka);
+  }
+
+  buatRonde();
+}
