@@ -5,67 +5,184 @@
 
 body {
   margin: 0;
-  padding: 20px;
+  padding: 15px;
   background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
   min-height: 100vh;
   text-align: center;
   color: #333;
 }
 
-h1 {
+/* Header Atas */
+.top-bar {
+  max-width: 960px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-title {
   color: #ff4757;
-  font-size: 2.5rem;
+  font-size: 2rem;
   text-shadow: 2px 2px 0px #fff;
-  margin-bottom: 10px;
+  margin: 0;
+}
+
+.badge-star {
+  background: #fff3cd;
+  border: 3px solid #ffa502;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #e67e22;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+.btn-icon {
+  background: #fff;
+  border: 3px solid #1e90ff;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.1);
 }
 
 .subtitle {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: #555;
-  margin-bottom: 25px;
+  margin-top: 0;
+  margin-bottom: 20px;
 }
 
-/* Menu Navigasi */
-.menu {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-
-.btn-menu {
-  padding: 15px 30px;
-  font-size: 1.3rem;
-  font-weight: bold;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  color: white;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-  transition: transform 0.1s;
-}
-
-.btn-menu:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
-}
-
-.bg-huruf { background-color: #ff6b81; }
-.bg-angka { background-color: #1e90ff; }
-.bg-warna { background-color: #2ed573; }
-
-/* Area Konten */
+/* Container Utama */
 .container {
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 25px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
   border-radius: 30px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
-.grid {
+/* Grid 30 Hari di Beranda */
+.grid-hari {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.card-hari {
+  background: #fff;
+  border-radius: 22px;
+  padding: 15px 10px;
+  border: 4px solid #eee;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s, border-color 0.15s;
+  box-shadow: 0 5px 0 rgba(0,0,0,0.08);
+}
+
+.card-hari:hover {
+  transform: translateY(-4px);
+}
+
+.card-hari.segera {
+  opacity: 0.65;
+  background: #f5f5f5;
+  border-style: dashed;
+  cursor: default;
+}
+
+.card-hari.segera:hover {
+  transform: none;
+}
+
+.badge-hari {
+  font-size: 0.8rem;
+  font-weight: bold;
+  background: #eee;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.badge-baru {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  background: #ff4757;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.hari-emoji {
+  font-size: 2.3rem;
+  display: block;
+  margin: 6px 0;
+}
+
+.hari-judul {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Bingkai Game */
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.game-header h2 {
+  margin: 0;
+  color: #2f3542;
+  font-size: 1.5rem;
+}
+
+.btn-kembali, .btn-selesai, .btn-aksi {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+}
+
+.btn-kembali { background: #ff6b81; }
+.btn-selesai { background: #ffa502; }
+.bg-hijau { background: #2ed573; }
+.bg-biru { background: #1e90ff; }
+
+/* Preview & Area Konten */
+#preview {
+  margin-bottom: 20px;
+  padding: 18px;
+  background: #fffbe7;
+  border-radius: 20px;
+  border: 3px dashed #ffa502;
+  font-size: 1.5rem;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.grid-konten {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 15px;
@@ -74,55 +191,114 @@ h1 {
 .card {
   background: #fff;
   border-radius: 20px;
-  padding: 20px 10px;
+  padding: 18px 10px;
   cursor: pointer;
   border: 4px solid #eee;
-  transition: all 0.2s;
+  transition: transform 0.15s, border-color 0.15s;
   user-select: none;
 }
 
 .card:hover {
-  transform: scale(1.08);
+  transform: scale(1.06);
   border-color: #ffa502;
 }
 
-.card:active {
-  transform: scale(0.95);
-}
+.big-text { font-size: 2.3rem; font-weight: bold; display: block; }
+.emoji { font-size: 2.1rem; display: block; margin: 5px 0; }
+.label { font-size: 1rem; font-weight: bold; color: #555; }
 
-.big-text {
-  font-size: 2.5rem;
-  font-weight: bold;
-  display: block;
-}
-
-.emoji {
-  font-size: 2.2rem;
-  display: block;
-  margin: 5px 0;
-}
-
-.label {
-  font-size: 1rem;
-  font-weight: bold;
-  color: #555;
-}
-
-/* Kotak Tampilan Besar */
-#preview {
-  margin-bottom: 20px;
-  padding: 20px;
-  background: #fffbe7;
-  border-radius: 20px;
-  border: 3px dashed #ffa502;
-  font-size: 1.8rem;
-  min-height: 90px;
+/* Popup Menang */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  padding: 20px;
+  z-index: 99;
 }
 
-.hidden {
-  display: none;
+.popup-box {
+  background: #fff;
+  border-radius: 30px;
+  padding: 30px;
+  max-width: 380px;
+  width: 100%;
+  border: 5px solid #ffa502;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.popup-emoji { font-size: 3rem; margin-bottom: 10px; }
+.popup-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+.hidden { display: none !important; }
+/* Gunakan font bulat modern */
+* {
+  font-family: 'Fredoka', 'Segoe UI', sans-serif !important;
+}
+
+/* Latar belakang langit cerah + awan lembut */
+body {
+  background: linear-gradient(180deg, #74b9ff 0%, #dff9fb 55%, #b8e994 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Judul seperti logo game */
+.brand-title {
+  color: #fff;
+  -webkit-text-stroke: 2px #e55039;
+  text-shadow: 0 5px 0 #b71540;
+  font-size: 2.2rem;
+  letter-spacing: 0.5px;
+}
+
+/* Kartu hari ala tombol mainan 3D */
+.card-hari {
+  border-width: 4px;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.card-hari:not(.segera):active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Badge BARU berkedip lembut */
+.badge-baru {
+  animation: mantul 1.2s infinite ease-in-out;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+@keyframes mantul {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.08); }
+}
+
+/* Tombol Header & Aksi 3D */
+.btn-kembali, .btn-selesai, .btn-aksi {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s;
+}
+
+.btn-kembali:active, .btn-selesai:active, .btn-aksi:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Efek pop saat kartu materi ditekan */
+.card:active {
+  transform: scale(0.92);
+}
+
+/* Popup menang lebih hidup */
+.popup-box {
+  animation: popMasuk 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes popMasuk {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }

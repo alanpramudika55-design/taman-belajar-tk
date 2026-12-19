@@ -1,16 +1,52 @@
-// Fungsi Bicara (Text-to-Speech Bahasa Indonesia)
-function bicara(teks) {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const ucapan = new SpeechSynthesisUtterance(teks);
-    ucapan.lang = 'id-ID';
-    ucapan.rate = 0.85;
-    ucapan.pitch = 1.2;
-    window.speechSynthesis.speak(ucapan);
-  }
+// ==========================================
+// 1. PENGATURAN SUARA & BINTANG (LOCALSTORAGE)
+// ==========================================
+let suaraAktif = true;
+let totalBintang = parseInt(localStorage.getItem('taman_tk_bintang') || '0', 10);
+let selesaiSet = new Set(JSON.parse(localStorage.getItem('taman_tk_selesai') || '[]'));
+let hariAktif = null;
+
+const elBintang = document.getElementById('total-bintang');
+const elPreview = document.getElementById('preview');
+const elGameArea = document.getElementById('game-area');
+elBintang.textContent = totalBintang;
+
+function toggleSuara() {
+  suaraAktif = !suaraAktif;
+  document.getElementById('btn-suara').textContent = suaraAktif ? '🔊' : '🔇';
 }
 
-// Data Pembelajaran
+function bicara(teks) {
+  if (!suaraAktif || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const ucapan = new SpeechSynthesisUtterance(teks);
+  ucapan.lang = 'id-ID';
+  ucapan.rate = 0.85;
+  ucapan.pitch = 1.2;
+  window.speechSynthesis.speak(ucapan);
+}
+let audioAktif = null;
+
+function putarAudio(pathFile, teksCadangan) {
+  if (!suaraAktif) return;
+
+  // Hentikan suara sebelumnya agar tidak bertumpuk
+  window.speechSynthesis.cancel();
+  if (audioAktif) {
+    audioAktif.pause();
+    audioAktif.currentTime = 0;
+  }
+
+  audioAktif = new Audio(pathFile);
+  audioAktif.play().catch(() => {
+    // Jika file MP3 belum ada / gagal dimuat, otomatis kembali pakai TTS
+    if (teksCadangan) bicara(teksCadangan);
+  });
+}
+
+// ==========================================
+// 2. DATA LAMA KAMU (HARI 1, 2, 3)
+// ==========================================
 const dataHuruf = [
   { h: 'A', k: 'Apel', e: '🍎' }, { h: 'B', k: 'Bola', e: '⚽' },
   { h: 'C', k: 'Cicak', e: '🦎' }, { h: 'D', k: 'Donat', e: '🍩' },
@@ -41,58 +77,199 @@ const dataWarna = [
   { w: 'Oranye', kode: '#ffa502' }, { w: 'Ungu', kode: '#9b59b6' },
   { w: 'Merah Muda', kode: '#ff9ff3' }, { w: 'Cokelat', kode: '#8d5524' }
 ];
+const dataHewan = [
+  { nama: 'Kucing', e: '🐱', suara: 'Meong, meong!', fileSuara: 'audio/audiokucing.mp3', warna: '#ff9ff3' },
+  { nama: 'Anjing', e: '🐶', suara: 'Guk, guk, guk!', fileSuara: 'audio/audioanjing.mp3', warna: '#feca57' },
+  { nama: 'Sapi', e: '🐄', suara: 'Mooo, mooo!', fileSuara: 'audio/audiosapi.mp3', warna: '#48dbfb' },
+  { nama: 'Ayam', e: '🐔', suara: 'Kukuruyuuuk!', fileSuara: 'audio/audioayam.mp3', warna: '#ff6b6b' },
+  { nama: 'Bebek', e: '🦆', suara: 'Kwek, kwek, kwek!', fileSuara: 'audio/audiobebek.mp3', warna: '#1dd1a1' },
+  { nama: 'Kambing', e: '🐐', suara: 'Mbeeek, mbeeek!', fileSuara: 'audio/audiokambing.mp3', warna: '#c8d6e5' },
+  { nama: 'Singa', e: '🦁', suara: 'Rooaarrr!', fileSuara: 'audio/audiosinga.mp3', warna: '#ff9f43' },
+  { nama: 'Katak', e: '🐸', suara: 'Krok, krok, krok!', fileSuara: 'audio/audiokatak.mp3', warna: '#2ed573' },
+  { nama: 'Burung', e: '🐦', suara: 'Cuit, cuit, cuit!', fileSuara: 'audio/audioburung.mp3', warna: '#54a0ff' },
+  { nama: 'Gajah', e: '🐘', suara: 'Tuuut, tuuut!', fileSuara: 'audio/audiogajah.mp3', warna: '#a4b0be' },
+  { nama: 'Ular', e: '🐍', suara: 'Sssst, sssst!', fileSuara: 'audio/audioular.mp3', warna: '#7bed9f' },
+  { nama: 'Monyet', e: '🐒', suara: 'Uuu, aaa, uuu, aaa!', fileSuara: 'audio/audiomonyet.mp3', warna: '#eccc68' }
+];
 
-const preview = document.getElementById('preview');
+// ==========================================
+// 3. DAFTAR 30 MATERI & MINI-GAME
+// (Tiap hari cukup ubah status: 'aktif' & tambahkan fungsi render-nya!)
+// ==========================================
+const daftar30Hari = [
+  { hari: 1, id: 'huruf', judul: 'Huruf A-Z', emoji: '🔤', warna: '#ff6b81', status: 'aktif', baru: false },
+  { hari: 2, id: 'angka', judul: 'Angka 1-10', emoji: '🔢', warna: '#1e90ff', status: 'aktif', baru: false },
+  { hari: 3, id: 'warna', judul: 'Mengenal Warna', emoji: '🎨', warna: '#2ed573', status: 'aktif', baru: false },
+  { hari: 4, id: 'hewan', judul: 'Suara Hewan', emoji: '🦁', warna: '#ffa502', status: 'aktif', baru: true },
+  { hari: 5, id: 'buah', judul: 'Buah Segar', emoji: '🍉', warna: '#ff4757', status: 'segera' },
+  { hari: 6, id: 'sayur', judul: 'Sayuran Sehat', emoji: '🥕', warna: '#2ed573', status: 'segera' },
+  { hari: 7, id: 'bentuk', judul: 'Bentuk Geometri', emoji: '🔺', warna: '#9b59b6', status: 'segera' },
+  { hari: 8, id: 'transportasi', judul: 'Kendaraan', emoji: '🚗', warna: '#1e90ff', status: 'segera' },
+  { hari: 9, id: 'anggota_tubuh', judul: 'Anggota Tubuh', emoji: '🖐️', warna: '#ff9ff3', status: 'segera' },
+  { hari: 10, id: 'memori_hewan', judul: 'Game Memori', emoji: '🧠', warna: '#2ed573', status: 'segera' },
+  { hari: 11, id: 'tebak_huruf', judul: 'Tebak Huruf', emoji: '❓', warna: '#ff6b81', status: 'segera' },
+  { hari: 12, id: 'hitung_buah', judul: 'Hitung Buah', emoji: '🍎', warna: '#ffa502', status: 'segera' },
+  { hari: 13, id: 'profesi', judul: 'Cita-cita & Profesi', emoji: '👨‍🚒', warna: '#1e90ff', status: 'segera' },
+  { hari: 14, id: 'cuaca', judul: 'Cuaca & Alam', emoji: '🌈', warna: '#70a1ff', status: 'segera' },
+  { hari: 15, id: 'keluarga', judul: 'Anggota Keluarga', emoji: '👨‍👩‍👧', warna: '#ff6b81', status: 'segera' },
+  { hari: 16, id: 'benda_rumah', judul: 'Benda di Rumah', emoji: '🏠', warna: '#eccc68', status: 'segera' },
+  { hari: 17, id: 'benda_kelas', judul: 'Alat Sekolah', emoji: '✏️', warna: '#ffa502', status: 'segera' },
+  { hari: 18, id: 'pakaian', judul: 'Pakaian', emoji: '👕', warna: '#7bed9f', status: 'segera' },
+  { hari: 19, id: 'musik', judul: 'Alat Musik', emoji: '🎸', warna: '#9b59b6', status: 'segera' },
+  { hari: 20, id: 'game_warna', judul: 'Tebak Warna', emoji: '🎯', warna: '#ff4757', status: 'segera' },
+  { hari: 21, id: 'hari', judul: 'Nama-nama Hari', emoji: '📅', warna: '#1e90ff', status: 'segera' },
+  { hari: 22, id: 'bulan', judul: 'Nama-nama Bulan', emoji: '🗓️', warna: '#2ed573', status: 'segera' },
+  { hari: 23, id: 'angka_20', judul: 'Angka 11-20', emoji: '💯', warna: '#ffa502', status: 'segera' },
+  { hari: 24, id: 'lawan_kata', judul: 'Besar & Kecil', emoji: '🐘', warna: '#9b59b6', status: 'segera' },
+  { hari: 25, id: 'suku_kata', judul: 'Suku Kata BA-BI', emoji: '📖', warna: '#ff6b81', status: 'segera' },
+  { hari: 26, id: 'makanan', judul: 'Makanan Sehat', emoji: '🍚', warna: '#2ed573', status: 'segera' },
+  { hari: 27, id: 'kebersihan', judul: 'Cuci Tangan', emoji: '🧼', warna: '#1e90ff', status: 'segera' },
+  { hari: 28, id: 'planet', judul: 'Luar Angkasa', emoji: '🚀', warna: '#5352ed', status: 'segera' },
+  { hari: 29, id: 'tambah', judul: 'Tambah Sederhana', emoji: '➕', warna: '#ffa502', status: 'segera' },
+  { hari: 30, id: 'kuis_akhir', judul: 'Kuis Taman TK', emoji: '🏆', warna: '#ff4757', status: 'segera' }
+];
 
-// Render Huruf
-const secHuruf = document.getElementById('sec-huruf');
-dataHuruf.forEach(item => {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `<span class="big-text" style="color:#ff4757">${item.h}</span><span class="emoji">${item.e}</span><span class="label">${item.k}</span>`;
-  card.onclick = () => {
-    preview.innerHTML = `<span style="font-size:2.5rem">${item.e}</span> <b>${item.h}</b> untuk <b>${item.k}</b>`;
-    bicara(`${item.h}, untuk ${item.k}`);
-  };
-  secHuruf.appendChild(card);
-});
+// ==========================================
+// 4. RENDER BERANDA 30 HARI
+// ==========================================
+function renderBeranda() {
+  const grid = document.getElementById('grid-30');
+  grid.innerHTML = '';
 
-// Render Angka
-const secAngka = document.getElementById('sec-angka');
-dataAngka.forEach(item => {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `<span class="big-text" style="color:#1e90ff">${item.a}</span><span class="label">${item.nama}</span>`;
-  card.onclick = () => {
-    const bintang = '⭐'.repeat(item.a);
-    preview.innerHTML = `<b>${item.a} (${item.nama})</b> — ${bintang}`;
-    bicara(`${item.nama}`);
-  };
-  secAngka.appendChild(card);
-});
+  daftar30Hari.forEach(item => {
+    const card = document.createElement('div');
+    const sudahSelesai = selesaiSet.has(item.id);
+    card.className = `card-hari ${item.status === 'segera' ? 'segera' : ''}`;
+    if (item.status === 'aktif') card.style.borderColor = item.warna;
 
-// Render Warna
-const secWarna = document.getElementById('sec-warna');
-dataWarna.forEach(item => {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.style.backgroundColor = item.kode;
-  card.style.color = '#fff';
-  card.style.borderColor = '#fff';
-  card.innerHTML = `<span class="big-text" style="font-size:1.5rem; margin:20px 0;">${item.w}</span>`;
-  card.onclick = () => {
-    preview.innerHTML = `Ini warna <b style="color:${item.kode}">${item.w}</b>`;
-    bicara(`Warna ${item.w}`);
-  };
-  secWarna.appendChild(card);
-});
+    card.innerHTML = `
+      ${item.baru ? '<span class="badge-baru">BARU!</span>' : ''}
+      <span class="badge-hari">Hari ${item.hari} ${sudahSelesai ? '✅' : ''}</span>
+      <span class="hari-emoji">${item.status === 'segera' ? '🔒' : item.emoji}</span>
+      <div class="hari-judul">${item.judul}</div>
+    `;
 
-// Ganti Menu
-function tampilSection(id) {
-  document.getElementById('sec-huruf').classList.add('hidden');
-  document.getElementById('sec-angka').classList.add('hidden');
-  document.getElementById('sec-warna').classList.add('hidden');
-  document.getElementById('sec-' + id).classList.remove('hidden');
-  preview.innerHTML = `Yuk belajar <b>${id.toUpperCase()}</b>!`;
-  bicara(`Yuk belajar ${id}`);
+    card.onclick = () => {
+      if (item.status === 'aktif') {
+        bukaMateri(item);
+      } else {
+        bicara(`Materi ${item.judul} segera hadir ya, Adik!`);
+      }
+    };
+
+    grid.appendChild(card);
+  });
 }
+
+// ==========================================
+// 5. BUKA MATERI & ISI KONTEN
+// ==========================================
+function bukaMateri(item) {
+  hariAktif = item;
+  document.getElementById('view-beranda').classList.add('hidden');
+  document.getElementById('view-game').classList.remove('hidden');
+  document.getElementById('game-judul').textContent = `Hari ${item.hari}: ${item.judul}`;
+  elGameArea.innerHTML = '';
+  elPreview.innerHTML = `Yuk belajar <b>${item.judul}</b>!`;
+  bicara(`Yuk belajar ${item.judul}`);
+
+   if (item.id === 'huruf') renderHuruf();
+  else if (item.id === 'angka') renderAngka();
+  else if (item.id === 'warna') renderWarna();
+  else if (item.id === 'hewan') renderHewan();
+
+}
+
+function renderHuruf() {
+  dataHuruf.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<span class="big-text" style="color:#ff4757">${item.h}</span><span class="emoji">${item.e}</span><span class="label">${item.k}</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `<span style="font-size:2.2rem">${item.e}</span> <b>${item.h}</b> untuk <b>${item.k}</b>`;
+      bicara(`${item.h}, untuk ${item.k}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+function renderAngka() {
+  dataAngka.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<span class="big-text" style="color:#1e90ff">${item.a}</span><span class="label">${item.nama}</span>`;
+    card.onclick = () => {
+      const bintang = '⭐'.repeat(item.a);
+      elPreview.innerHTML = `<b>${item.a} (${item.nama})</b> — ${bintang}`;
+      bicara(`${item.nama}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+function renderWarna() {
+  dataWarna.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.backgroundColor = item.kode;
+    card.style.color = '#fff';
+    card.style.borderColor = '#fff';
+    card.innerHTML = `<span class="big-text" style="font-size:1.3rem; margin:16px 0;">${item.w}</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `Ini warna <b style="color:${item.kode}">${item.w}</b>`;
+      bicara(`Warna ${item.w}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+function renderHewan() {
+  dataHewan.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderColor = item.warna;
+    card.innerHTML = `
+      <span class="emoji" style="font-size:2.8rem">${item.e}</span>
+      <span class="label" style="font-size:1.15rem; display:block; margin-top:6px;">${item.nama}</span>
+    `;
+        card.onclick = () => {
+      elPreview.innerHTML = `<span style="font-size:2.4rem">${item.e}</span> <b>${item.nama}</b>: "${item.suara}"`;
+      putarAudio(item.fileSuara, `Ini ${item.nama}. Suaranya, ${item.suara}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+// ==========================================
+// 6. NAVIGASI & POPUP BINTANG
+// ==========================================
+function kembaliKeBeranda() {
+  document.getElementById('view-game').classList.add('hidden');
+  document.getElementById('view-beranda').classList.remove('hidden');
+  renderBeranda();
+  if (audioAktif) {
+  audioAktif.pause();
+  audioAktif.currentTime = 0;
+}
+
+}
+
+function klaimBintang() {
+  if (!hariAktif) return;
+  if (!selesaiSet.has(hariAktif.id)) {
+    selesaiSet.add(hariAktif.id);
+    totalBintang += 1;
+    localStorage.setItem('taman_tk_bintang', totalBintang);
+    localStorage.setItem('taman_tk_selesai', JSON.stringify([...selesaiSet]));
+    elBintang.textContent = totalBintang;
+  }
+  document.getElementById('popup-pesan').textContent = `Kamu sudah menyelesaikan ${hariAktif.judul}!`;
+  document.getElementById('popup-menang').classList.remove('hidden');
+  bicara('Hebat sekali! Kamu dapat bintang!');
+}
+
+function tutupPopup() {
+  document.getElementById('popup-menang').classList.add('hidden');
+}
+
+// Jalankan pertama kali
+renderBeranda();

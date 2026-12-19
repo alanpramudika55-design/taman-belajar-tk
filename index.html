@@ -3,31 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taman Belajar Ceria - Anak TK</title>
+  <title>Taman Belajar TK - 30 Hari Seru</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>🎈 Taman Belajar Ceria 🎈</h1>
-  <p class="subtitle">Pilih materi dan klik kotaknya untuk mendengar suara!</p>
+  <!-- Header Utama -->
+  <header class="top-bar">
+    <div class="badge-star">⭐ <span id="total-bintang">0</span></div>
+    <h1 class="brand-title">🎈 Taman Belajar TK</h1>
+    <button id="btn-suara" class="btn-icon" onclick="toggleSuara()" title="Suara">🔊</button>
+  </header>
 
-  <div class="menu">
-    <button class="btn-menu bg-huruf" onclick="tampilSection('huruf')">🔤 Huruf A-Z</button>
-    <button class="btn-menu bg-angka" onclick="tampilSection('angka')">🔢 Angka 1-10</button>
-    <button class="btn-menu bg-warna" onclick="tampilSection('warna')">🎨 Warna</button>
-  </div>
+  <!-- TAMPILAN 1: BERANDA (GRID 30 HARI) -->
+  <main id="view-beranda" class="container">
+  <p class="subtitle">🌈 Yuk, main sambil belajar hal seru hari ini! Pilih kartumu di bawah ya! 👇</p>
 
-  <div class="container">
-    <div id="preview">Klik salah satu tombol di bawah ya! 👇</div>
+    <div id="grid-30" class="grid-hari"></div>
+  </main>
 
-    <!-- Bagian Huruf -->
-    <div id="sec-huruf" class="grid"></div>
+  <!-- TAMPILAN 2: BINGKAI MATERI / MINI-GAME -->
+  <main id="view-game" class="container hidden">
+    <div class="game-header">
+      <button class="btn-kembali" onclick="kembaliKeBeranda()">⬅ Kembali</button>
+      <h2 id="game-judul">Judul Materi</h2>
+      <button class="btn-selesai" onclick="klaimBintang()">Selesai ⭐</button>
+    </div>
 
-    <!-- Bagian Angka -->
-    <div id="sec-angka" class="grid hidden"></div>
+    <div id="preview">Klik salah satu kotak untuk mendengar suara! 👇</div>
 
-    <!-- Bagian Warna -->
-    <div id="sec-warna" class="grid hidden"></div>
+    <!-- Area Konten Dinamis (Tempat materi/game masuk) -->
+    <div id="game-area" class="grid-konten"></div>
+  </main>
+
+  <!-- Popup Ucapan Menang -->
+  <div id="popup-menang" class="popup hidden">
+    <div class="popup-box">
+      <div class="popup-emoji">🎉⭐🎉</div>
+      <h3>Hebat Sekali!</h3>
+      <p id="popup-pesan">Kamu sudah menyelesaikan materi hari ini!</p>
+      <div class="popup-actions">
+        <button class="btn-aksi bg-hijau" onclick="tutupPopup()">Main Lagi</button>
+        <button class="btn-aksi bg-biru" onclick="tutupPopup(); kembaliKeBeranda();">Pilih Hari Lain</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
