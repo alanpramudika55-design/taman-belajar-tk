@@ -90,6 +90,9 @@ body {
 }
 
 .card-hari {
+  width: 100%;
+  font: inherit;
+  text-align: center;
   background: #fff;
   border-radius: 22px;
   padding: 15px 10px;
@@ -217,9 +220,160 @@ body {
   border-color: #ffa502;
 }
 
+.profesi-petunjuk {
+  margin: 0 0 14px;
+  color: #263b56;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.btn-mulai-profesi {
+  display: block;
+  min-height: 48px;
+  margin: 22px auto 0;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #176b87;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #104b60;
+}
+
+.btn-mulai-profesi:hover { background: #12556c; }
+.btn-mulai-profesi:active { transform: translateY(2px); }
+.btn-mulai-profesi:focus-visible { outline: 3px solid #163f68; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .btn-mulai-profesi { width: 100%; }
+}
+
+.profesi-kartu {
+  width: 100%;
+  min-height: 120px;
+  color: #263b56;
+  border: 3px solid #b8d9ed;
+  box-shadow: 0 5px 0 #d8eaf4;
+}
+
+.profesi-kartu .emoji {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 4.5rem;
+  line-height: 1.15;
+}
+
+.profesi-kartu {
+  min-height: 190px;
+  padding: 22px 14px;
+}
+
+/* Enam profesi per baris pada layar lebar, tetap terbaca di layar kecil. */
+#game-area.grid-konten:has(.profesi-kartu) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  #game-area.grid-konten:has(.profesi-kartu) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #game-area.grid-konten:has(.profesi-kartu) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  #game-area.grid-konten:has(.profesi-kartu) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profesi-detail {
+  display: block;
+  margin-top: 9px;
+  color: #344b5b;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.profesi-kartu:hover,
+.profesi-kartu:focus-visible {
+  border-color: #1676a8;
+  outline: 3px solid #1676a8;
+  outline-offset: 3px;
+}
+
+.profesi-kartu:active { transform: translateY(3px); }
+.profesi-kartu.benar { border-color: #287a48; background: #e2f5e8; }
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible { outline: 3px solid #163f68; outline-offset: 3px; }
+.card-hari:not(.segera):focus-visible { outline: 3px solid #163f68; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .brand-title { font-size: clamp(1.35rem, 6vw, 2.2rem); }
+  .profesi-kartu { min-height: 170px; }
+  .profesi-kartu .emoji { font-size: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
 .big-text { font-size: 2.3rem; font-weight: bold; display: block; }
 .emoji { font-size: 2.1rem; display: block; margin: 5px 0; }
 .label { font-size: 1rem; font-weight: bold; color: #555; }
+.cuaca-adegan { display: block; font-size: 3rem; margin: 8px 0; }
+.cuaca-game { display: flex; flex-direction: column; align-items: stretch; }
+.cuaca-pertanyaan { order: 0; width: 100%; box-sizing: border-box; }
+.cuaca-pilihan { order: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.cuaca-pilihan .card { min-width: 0; }
+.pola-game { display: flex; flex-direction: column; align-items: stretch; }
+.pola-pertanyaan { width: 100%; box-sizing: border-box; }
+.pola-urutan { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 2.5rem; }
+.pola-kosong { padding: 0 8px; border-bottom: 3px dashed #555; }
+.pola-pilihan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.pola-pilihan .card { min-width: 0; }
+.pola-jawaban { display: block; font-size: 2.5rem; }
+
+
+
+
+
+
+/* Jumlah tetes terlihat, sedangkan urutan dipahami lewat sentuhan anak. */
+.grid-konten.urutkan-game { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; min-width: 0; }
+#game-area.urutkan-game > * { width: 100%; min-width: 0; }
+.urutkan-sumber { min-height: 120px; padding: 12px; border: 2px solid #b6d9df; border-radius: 16px; background: #eaf7f8; }
+.urutkan-jalur { min-height: 110px; padding: 12px; border: 2px dashed #376b70; border-radius: 16px; background: #f4f8f5; }
+.urutkan-judul { margin: 0; font-size: 1.2rem; font-weight: 700; color: #203b3d; }
+.urutkan-pertanyaan { display: block; width: 100%; margin: 0; padding: 12px; background: #fffbe7; border: 2px solid #a46b00; border-radius: 12px; color: #493400; font-weight: 700; text-align: left; }
+.urutkan-label { font-size: 1rem; }
+.urutkan-tempat { cursor: pointer; }
+.urutkan-sumber { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.urutkan-jalur { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.urutkan-kartu, .urutkan-tempat { min-width: 0; min-height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; border: 3px dashed #2786a6; border-radius: 16px; background: #fff; color: #203b3d; font: inherit; font-weight: 700; }
+.urutkan-kartu { padding: 12px; cursor: grab; touch-action: none; }
+button.urutkan-tempat { padding: 8px; font-size: 1.2rem; cursor: pointer; }
+.urutkan-kartu:active { cursor: grabbing; }
+.urutkan-kartu:focus-visible, .urutkan-tempat:focus-visible { outline: 3px solid #163f68; outline-offset: 3px; }
+.urutkan-tempat { color: #40555a; }
+.urutkan-tempat.terisi { border-style: solid; background: #e5f4f7; }
+.urutkan-tempat .urutkan-kartu { width: 100%; height: 100%; border: 0; background: transparent; cursor: default; }
+.urutkan-tetes { min-height: 40px; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; font-size: 1.45rem; }
+@media (max-width: 600px) { .urutkan-jalur { grid-template-columns: 1fr; } .urutkan-tempat { min-height: 70px; flex-direction: row; } }
+
+
+
+@media (max-width: 480px) {
+  .cuaca-pilihan { grid-template-columns: 1fr; }
+}
 
 /* Popup Menang */
 .popup {
