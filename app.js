@@ -161,11 +161,11 @@ const daftar30Hari = [
   { hari: 15, id: 'perlengkapan_cuaca', judul: 'Pilih Baju Sesuai Cuaca', emoji: '🌦️', warna: '#48dbfb', status: 'aktif' },
   { hari: 16, id: 'pola', judul: 'Pola Berulang', emoji: '🔺', warna: '#eccc68', status: 'aktif' },
   { hari: 17, id: 'urutkan_ukuran', judul: 'Urutkan Sedikit ke Banyak', emoji: '💧', warna: '#2786a6', status: 'aktif' },
-  { hari: 18, id: 'pakaian', judul: 'Pakaian', emoji: '👕', warna: '#7bed9f', status: 'segera' },
-  { hari: 19, id: 'musik', judul: 'Alat Musik', emoji: '🎸', warna: '#9b59b6', status: 'segera' },
-  { hari: 20, id: 'game_warna_2', judul: 'Tebak Warna 2', emoji: '🪄', warna: '#ff4757', status: 'segera' },
-  { hari: 21, id: 'hari', judul: 'Nama-nama Hari', emoji: '📅', warna: '#1e90ff', status: 'segera' },
-  { hari: 22, id: 'bulan', judul: 'Nama-nama Bulan', emoji: '🗓️', warna: '#2ed573', status: 'segera' },
+  { hari: 18, id: 'hari', judul: 'Nama-nama Hari', emoji: '📅', warna: '#1e90ff', status: 'aktif' },
+  { hari: 19, id: 'bulan', judul: 'Nama-nama Bulan', emoji: '🗓️', warna: '#2ed573', status: 'aktif' },
+  { hari: 20, id: 'musik', judul: 'Alat Musik', emoji: '🎸', warna: '#9b59b6', status: 'aktif' },
+  { hari: 21, id: 'keluarga', judul: 'Mengenal Keluarga', emoji: '👨‍👩‍👧‍👦', warna: '#ff9f43', status: 'aktif' },
+  { hari: 22, id: 'puzzle_hari', judul: 'Puzzle Huruf & Tebak Hari', emoji: '🧩', warna: '#ff4757', status: 'aktif' },
   { hari: 23, id: 'angka_20', judul: 'Angka 11-20', emoji: '💯', warna: '#ffa502', status: 'segera' },
   { hari: 24, id: 'lawan_kata', judul: 'Besar & Kecil', emoji: '🐘', warna: '#9b59b6', status: 'segera' },
   { hari: 25, id: 'suku_kata', judul: 'Suku Kata BA-BI', emoji: '📖', warna: '#ff6b81', status: 'segera' },
@@ -251,6 +251,11 @@ function bukaMateri(item) {
   else if (item.id === 'perlengkapan_cuaca') renderPerlengkapanCuaca();
   else if (item.id === 'pola') renderPola();
   else if (item.id === 'urutkan_ukuran') renderUrutkanUkuran();
+  else if (item.id === 'hari') renderHari();
+  else if (item.id === 'bulan') renderBulan();
+  else if (item.id === 'musik') renderMusik();
+  else if (item.id === 'keluarga') renderKeluarga();
+  else if (item.id === 'puzzle_hari') renderPuzzleHari();
 }
 
 function renderHuruf() {
@@ -1011,6 +1016,221 @@ function renderPola() {
   tampilkanSoal();
 }
 
+function renderHari() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = 'grid-konten';
+  const hari = [
+    { nama: 'Senin', emoji: '🎒', warna: '#54a0ff', kegiatan: 'Kita mulai sekolah dan belajar.' },
+    { nama: 'Selasa', emoji: '🧩', warna: '#ff9f43', kegiatan: 'Kita belajar dan bermain.' },
+    { nama: 'Rabu', emoji: '🎨', warna: '#a55eea', kegiatan: 'Kita berkreasi dan menggambar.' },
+    { nama: 'Kamis', emoji: '⚽', warna: '#26de81', kegiatan: 'Kita bergerak dan berolahraga.' },
+    { nama: 'Jumat', emoji: '🌼', warna: '#fed330', kegiatan: 'Kita belajar bersama teman.' },
+    { nama: 'Sabtu', emoji: '🛝', warna: '#fd79a8', kegiatan: 'Biasanya waktu bermain dan bersama keluarga.' },
+    { nama: 'Minggu', emoji: '🏡', warna: '#20bf6b', kegiatan: 'Waktu beristirahat dan bersama keluarga.' }
+  ];
+  elPreview.innerHTML = 'Dalam satu minggu ada <b>7 hari</b>. Ketuk kartu untuk mengenal namanya!';
+  hari.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderColor = item.warna;
+    card.style.setProperty('background', `linear-gradient(145deg, ${item.warna} 0%, ${item.warna}cc 100%)`, 'important');
+    card.style.boxShadow = '0 6px 0 rgba(35, 48, 75, 0.16)';
+    card.style.transform = `translateY(${i % 2 ? 5 : 0}px)`;
+    card.innerHTML = `<span class="big-text" style="color:#fff;font-size:1.55rem;text-shadow:0 2px 2px #3338">${item.nama}</span><span class="emoji" style="font-size:2.6rem">${item.emoji}</span><span class="label" style="color:#fff;text-shadow:0 1px 2px #3338">Hari ke-${i + 1}</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `<span style="font-size:2rem">${item.emoji}</span> <b>${item.nama}</b> — ${item.kegiatan}`;
+      bicara(`${item.nama}. ${item.kegiatan}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+function renderBulan() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = 'grid-konten';
+  const bulan = [
+    { nama: 'Januari', emoji: '🎆', warna: '#e74c3c', kegiatan: 'Bulan pertama dalam setahun.' },
+    { nama: 'Februari', emoji: '💌', warna: '#e84393', kegiatan: 'Bulan kedua dalam setahun.' },
+    { nama: 'Maret', emoji: '🌱', warna: '#27ae60', kegiatan: 'Bulan ketiga dalam setahun.' },
+    { nama: 'April', emoji: '🌦️', warna: '#16a085', kegiatan: 'Bulan keempat dalam setahun.' },
+    { nama: 'Mei', emoji: '🌸', warna: '#d35400', kegiatan: 'Bulan kelima dalam setahun.' },
+    { nama: 'Juni', emoji: '☀️', warna: '#f39c12', kegiatan: 'Bulan keenam dalam setahun.' },
+    { nama: 'Juli', emoji: '🏖️', warna: '#2980b9', kegiatan: 'Bulan ketujuh dalam setahun.' },
+    { nama: 'Agustus', emoji: '🇮🇩', warna: '#c0392b', kegiatan: 'Bulan kedelapan dalam setahun.' },
+    { nama: 'September', emoji: '📚', warna: '#8e44ad', kegiatan: 'Bulan kesembilan dalam setahun.' },
+    { nama: 'Oktober', emoji: '🎃', warna: '#d35400', kegiatan: 'Bulan kesepuluh dalam setahun.' },
+    { nama: 'November', emoji: '🍂', warna: '#795548', kegiatan: 'Bulan kesebelas dalam setahun.' },
+    { nama: 'Desember', emoji: '🎄', warna: '#16a085', kegiatan: 'Bulan kedua belas dalam setahun.' }
+  ];
+  elPreview.innerHTML = 'Dalam satu tahun ada <b>12 bulan</b>. Ketuk kartu untuk mengenal namanya!';
+  bulan.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderColor = item.warna;
+    card.style.setProperty('background', `linear-gradient(145deg, ${item.warna} 0%, ${item.warna}cc 100%)`, 'important');
+    card.style.boxShadow = '0 6px 0 rgba(35, 48, 75, 0.16)';
+    card.style.transform = `translateY(${i % 2 ? 5 : 0}px)`;
+    card.innerHTML = `<span class="big-text" style="color:#fff;font-size:1.4rem;text-shadow:0 2px 2px #3338">${item.nama}</span><span class="emoji" style="font-size:2.5rem">${item.emoji}</span><span class="label" style="color:#fff;text-shadow:0 1px 2px #3338">Bulan ke-${i + 1}</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `<span style="font-size:2rem">${item.emoji}</span> <b>${item.nama}</b>, ${item.kegiatan}`;
+      bicara(`${item.nama}. ${item.kegiatan}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+function renderMusik() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = 'grid-konten';
+  const alat = [
+    { nama: 'Gitar', emoji: '🎸', warna: '#9b59b6', cara: 'Dipetik dengan jari.' },
+    { nama: 'Piano', emoji: '🎹', warna: '#2980b9', cara: 'Tutsnya ditekan.' },
+    { nama: 'Drum', emoji: '🥁', warna: '#e74c3c', cara: 'Dipukul dengan stik atau tangan.' },
+    { nama: 'Seruling', emoji: '🪈', warna: '#16a085', cara: 'Ditiup agar berbunyi.' },
+    { nama: 'Biola', emoji: '🎻', warna: '#d35400', cara: 'Dimainkan dengan cara digesek.' },
+    { nama: 'Terompet', emoji: '🎺', warna: '#f39c12', cara: 'Ditiup agar berbunyi.' },
+    { nama: 'Simbal', emoji: '🎶', warna: '#8e44ad', cara: 'Dua kepingnya dibenturkan.' },
+    { nama: 'Marakas', emoji: '🪇', warna: '#27ae60', cara: 'Digoyangkan.' }
+  ];
+  elPreview.innerHTML = 'Alat musik menghasilkan bunyi dengan cara berbeda. Ketuk kartu untuk mengenalnya!';
+  alat.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderColor = item.warna;
+    card.style.setProperty('background', `linear-gradient(145deg, ${item.warna} 0%, ${item.warna}cc 100%)`, 'important');
+    card.style.boxShadow = '0 6px 0 rgba(35, 48, 75, 0.16)';
+    card.innerHTML = `<span class="big-text" style="color:#fff;font-size:1.4rem;text-shadow:0 2px 2px #3338">${item.nama}</span><span class="emoji" style="font-size:2.5rem">${item.emoji}</span><span class="label" style="color:#fff;text-shadow:0 1px 2px #3338">${item.cara}</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `<span style="font-size:2rem">${item.emoji}</span> <b>${item.nama}</b>: ${item.cara}`;
+      bicara(`${item.nama}. ${item.cara}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+function renderKeluarga() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = 'grid-konten';
+  const anggota = [
+    { nama: 'Kakek', panggilan: 'Eyang Kakung', emoji: '👴', warna: '#27ae60', peran: 'Kakek adalah ayah dari Ayah atau Ibu.' },
+    { nama: 'Nenek', panggilan: 'Eyang Putri', emoji: '👵', warna: '#d35400', peran: 'Nenek adalah ibu dari Ayah atau Ibu.' },
+    { nama: 'Ayah', panggilan: 'Papa', emoji: '👨', warna: '#2980b9', peran: 'Ayah adalah orang tua yang menyayangi dan menjaga kita.' },
+    { nama: 'Ibu', panggilan: 'Mama', emoji: '👩', warna: '#e84393', peran: 'Ibu adalah orang tua yang menyayangi dan menjaga kita.' },
+    { nama: 'Kakak', panggilan: 'Kak', emoji: '🧑', warna: '#8e44ad', peran: 'Kakak adalah saudara yang lebih tua.' },
+    { nama: 'Adik', panggilan: 'Dik', emoji: '👶', warna: '#16a085', peran: 'Adik adalah saudara yang lebih muda.' },
+    { nama: 'Aku', panggilan: 'Diriku', emoji: '🧒', warna: '#e67e22', peran: 'Aku juga anggota keluarga yang disayangi.' }
+  ];
+  elPreview.innerHTML = 'Keluarga setiap anak bisa berbeda. Ketuk satu kartu, atau bacakan semuanya bersama-sama.';
+  const bacaSemua = document.createElement('button');
+  bacaSemua.type = 'button';
+  bacaSemua.className = 'card';
+  bacaSemua.style.gridColumn = '1 / -1';
+  bacaSemua.style.setProperty('background', 'linear-gradient(145deg, #176b87, #239b8e)', 'important');
+  bacaSemua.style.color = '#fff';
+  bacaSemua.style.fontWeight = '700';
+  bacaSemua.textContent = '🔊 Dengarkan semua anggota keluarga';
+  bacaSemua.setAttribute('aria-label', 'Bacakan semua anggota keluarga secara berurutan');
+  bacaSemua.onclick = () => {
+    const urutan = anggota.map(item => `${item.nama}, ${item.panggilan}. ${item.peran}`).join(' ');
+    elPreview.textContent = 'Mari kita sebutkan bersama-sama: ' + anggota.map(item => item.nama).join(', ') + '.';
+    bicara(`Mari mengenal anggota keluarga. ${urutan}`);
+  };
+  elGameArea.appendChild(bacaSemua);
+  anggota.forEach(item => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.setAttribute('aria-label', `Dengarkan tentang ${item.nama}, panggilan sayang ${item.panggilan}`);
+    card.style.borderColor = item.warna;
+    card.style.setProperty('background', `linear-gradient(145deg, ${item.warna} 0%, ${item.warna}cc 100%)`, 'important');
+    card.style.boxShadow = '0 6px 0 rgba(35, 48, 75, 0.16)';
+    card.innerHTML = `<span class="big-text" style="color:#fff;font-size:1.4rem;text-shadow:0 2px 2px #3338">${item.nama}</span><span class="emoji" style="font-size:2.5rem">${item.emoji}</span><span class="label" style="color:#fff;text-shadow:0 1px 2px #3338">Contoh panggilan: ${item.panggilan}</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `<span style="font-size:2rem">${item.emoji}</span> <b>${item.nama}</b>, bisa dipanggil <b>${item.panggilan}</b>. ${item.peran}`;
+      bicara(`${item.nama}, bisa dipanggil ${item.panggilan}. ${item.peran}`);
+    };
+    elGameArea.appendChild(card);
+  });
+}
+
+function renderPuzzleHari() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = 'grid-konten';
+  let ronde = 0;
+  let skor = 0;
+  let sudahMenjawab = false;
+  const soal = [
+    { nama: 'Senin', setelah: 'Minggu', emoji: '🎒', warna: '#54a0ff' },
+    { nama: 'Selasa', setelah: 'Senin', emoji: '🧩', warna: '#ff9f43' },
+    { nama: 'Rabu', setelah: 'Selasa', emoji: '🎨', warna: '#a55eea' },
+    { nama: 'Kamis', setelah: 'Rabu', emoji: '⚽', warna: '#26de81' },
+    { nama: 'Jumat', setelah: 'Kamis', emoji: '🌼', warna: '#fed330' },
+    { nama: 'Sabtu', setelah: 'Jumat', emoji: '🛝', warna: '#fd79a8' },
+    { nama: 'Minggu', setelah: 'Sabtu', emoji: '🏡', warna: '#20bf6b' }
+  ];
+  const progress = document.createElement('p');
+  progress.className = 'profesi-petunjuk';
+  elGameArea.appendChild(progress);
+  const papan = document.createElement('section');
+  papan.className = 'card';
+  papan.style.gridColumn = '1 / -1';
+  papan.style.setProperty('background', 'linear-gradient(145deg, #fff4ca, #fff)', 'important');
+  papan.style.borderColor = '#f2ae32';
+  papan.style.boxShadow = '0 8px 0 rgba(125, 86, 25, 0.16)';
+  papan.style.padding = '24px';
+  elGameArea.appendChild(papan);
+
+  function tampilkanRonde() {
+    const item = soal[ronde];
+    sudahMenjawab = false;
+    progress.textContent = `Tebak hari, ${ronde + 1} dari ${soal.length}. Bintang: ${skor}`;
+    papan.innerHTML = `<div class="emoji" aria-hidden="true">${item.emoji}</div><p class="profesi-petunjuk">Hari apa yang datang setelah <b>${item.setelah}</b>?</p>`;
+    const pilihan = document.createElement('div');
+    pilihan.className = 'pola-pilihan';
+    const namaLain = soal.filter(h => h.nama !== item.nama).map(h => h.nama);
+    const salah1 = namaLain[(ronde + 1) % namaLain.length];
+    const salah2 = namaLain[(ronde + 4) % namaLain.length];
+    const opsi = [item.nama, salah1, salah2];
+    if (ronde % 2) opsi.reverse();
+    opsi.forEach(nama => {
+      const data = soal.find(h => h.nama === nama);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'card';
+      button.style.minHeight = '120px';
+      button.style.borderColor = data.warna;
+      button.style.setProperty('background', `linear-gradient(145deg, ${data.warna}, ${data.warna}cc)`, 'important');
+      button.style.boxShadow = '0 6px 0 rgba(35, 48, 75, 0.16)';
+      button.innerHTML = `<span class="emoji" aria-hidden="true">${data.emoji}</span><span class="big-text" style="color:#fff;text-shadow:0 2px 2px #3338">${nama}</span>`;
+      button.setAttribute('aria-label', `Jawab ${nama}`);
+      button.addEventListener('click', () => {
+        if (sudahMenjawab) return;
+        if (nama !== item.nama) {
+          elPreview.innerHTML = `Belum tepat. <b>${item.setelah}</b> datang sebelum hari yang kamu cari. Coba lagi!`;
+          bicara(`Belum tepat. Hari setelah ${item.setelah} adalah apa? Coba lagi.`);
+          return;
+        }
+        sudahMenjawab = true;
+        skor++;
+        elPreview.innerHTML = `Betul! Setelah <b>${item.setelah}</b> datang <b>${item.nama}</b> ${item.emoji}`;
+        bicara(`Betul! Setelah ${item.setelah} datang ${item.nama}.`);
+        ronde++;
+        if (ronde < soal.length) setTimeout(tampilkanRonde, 900);
+        else {
+          progress.textContent = `Selesai! Kamu mendapat ${skor} bintang.`;
+          papan.innerHTML = '<div class="emoji" aria-hidden="true">🎉</div><p class="profesi-petunjuk">Hebat! Kamu berhasil mengenal urutan nama-nama hari.</p>';
+          elPreview.textContent = 'Permainan selesai. Hebat sekali!';
+        }
+      });
+      pilihan.appendChild(button);
+    });
+    papan.appendChild(pilihan);
+    elPreview.textContent = `Pilih jawaban untuk pertanyaan: hari apa setelah ${item.setelah}?`;
+    bicara(`Hari apa yang datang setelah ${item.setelah}?`);
+  }
+  tampilkanRonde();
+}
+
 function renderUrutkanUkuran() {
   window.urutkanUkuranSelesai = false;
   const tahap = 5;
@@ -1021,277 +1241,178 @@ function renderUrutkanUkuran() {
   let pilihanSoal = [];
   let menaik = true;
   let dipilih = null;
-  const gambar = [
-    { emoji: '💧', nama: 'tetes hujan' }, { emoji: '🍎', nama: 'apel' },
-    { emoji: '🐟', nama: 'ikan' }, { emoji: '🌼', nama: 'bunga' }, { emoji: '⭐', nama: 'bintang' }
-  ];
-  elGameArea.className = 'grid-konten urutkan-game';
 
-  const judul = document.createElement('p');
-  judul.className = 'urutkan-judul';
-  const tanya = document.createElement('p');
-  tanya.className = 'urutkan-pertanyaan';
-  const sumber = document.createElement('div');
-  sumber.className = 'urutkan-sumber';
-  sumber.setAttribute('aria-label', 'Kartu tetes untuk diurutkan');
-  const jalur = document.createElement('div');
-  jalur.className = 'urutkan-jalur';
-  jalur.setAttribute('aria-label', 'Urutan dari paling sedikit ke paling banyak');
-  elGameArea.append(judul, tanya, sumber, jalur);
+  const gambar = [
+    { emoji: '💧', nama: 'tetes hujan' },
+    { emoji: '🍎', nama: 'apel' },
+    { emoji: '🐟', nama: 'ikan' },
+    { emoji: '🌼', nama: 'bunga' },
+    { emoji: '⭐', nama: 'bintang' }
+  ];
+
+  elGameArea.className = 'grid-konten urutkan-game';
 
   function mulaiRonde() {
     ronde++;
     berikutnya = 0;
     dipilih = null;
-    const awal = ronde * 2;
-    level = [awal, awal + 2 + Math.floor(Math.random() * 2), awal + 5 + Math.floor(Math.random() * 3)].map(nilai => ({ nilai }));
+    elGameArea.replaceChildren();
+
+    const awal = ronde;
+    level = [
+      awal,
+      awal + 2 + Math.floor(Math.random() * 2),
+      awal + 5 + Math.floor(Math.random() * 2)
+    ].map(nilai => ({ nilai }));
+
     menaik = Math.random() < 0.5;
-    urutanBenar = menaik ? [...level] : [...level].reverse();
     const benda = gambar[Math.floor(Math.random() * gambar.length)];
     level = level.map(item => ({ ...item, emoji: benda.emoji, nama: benda.nama }));
-    pilihanSoal = [...level].sort(() => Math.random() - 0.5);
-    judul.textContent = `Tahap ${ronde} dari ${tahap}`;
-    tanya.textContent = `Soal: Urutkan ${benda.nama} dari ${menaik ? 'paling sedikit ke paling banyak' : 'paling banyak ke paling sedikit'}.`;
-    sumber.replaceChildren();
-    jalur.replaceChildren();
-    jalur.setAttribute('aria-label', menaik ? 'Jawaban: dari paling sedikit ke paling banyak' : 'Jawaban: dari paling banyak ke paling sedikit');
-    jalur.dataset.arah = menaik ? 'naik' : 'turun';
-    jalur.dataset.menaik = String(menaik);
     urutanBenar = menaik ? [...level] : [...level].reverse();
-    elPreview.textContent = 'Seret kartu tetes ke kotak urutan yang benar.';
-    sumber.replaceChildren();
-    jalur.replaceChildren();
+    pilihanSoal = [...level].sort(() => Math.random() - 0.5);
 
+    const bintangPenuh = '⭐'.repeat(ronde - 1);
+    const bintangKosong = '⚪'.repeat(tahap - (ronde - 1));
+    const teksArah = menaik ? 'SEDIKIT → BANYAK' : 'BANYAK → SEDIKIT';
+    const kelasArah = menaik ? 'urutkan-badge-naik' : 'urutkan-badge-turun';
+
+    // Kotak Header Soal 3D
+    const headerBox = document.createElement('div');
+    headerBox.className = 'urutkan-header-box';
+    headerBox.innerHTML = `
+      <div class="urutkan-bar-bintang">${bintangPenuh}${bintangKosong}</div>
+      <p class="urutkan-judul">Tahap ${ronde} dari ${tahap}</p>
+      <p class="urutkan-pertanyaan">
+        Urutkan <b>${benda.nama}</b> ${benda.emoji} dari<br>
+        <span class="urutkan-badge-arah ${kelasArah}">${teksArah}</span>
+      </p>
+    `;
+    elGameArea.appendChild(headerBox);
+
+    elPreview.innerHTML = 'Sentuh <b>kartu gambar</b> di atas, lalu sentuh <b>kotak nomor 1, 2, 3</b> di bawah ya! 😊';
+
+    // Area Sumber (Kartu Acak)
+    const sumberWrap = document.createElement('div');
+    sumberWrap.className = 'urutkan-wrap';
+    sumberWrap.innerHTML = `<span class="urutkan-label-area">🧩 Pilih Kartu</span>`;
+    const sumber = document.createElement('div');
+    sumber.className = 'urutkan-sumber';
+    sumber.setAttribute('aria-label', 'Kartu benda untuk diurutkan');
+    sumberWrap.appendChild(sumber);
+
+    // Area Jalur Jawaban
+    const jalurWrap = document.createElement('div');
+    jalurWrap.className = 'urutkan-wrap';
+    jalurWrap.innerHTML = `<span class="urutkan-label-area">🎯 Susun di Sini</span>`;
+    const jalur = document.createElement('div');
+    jalur.className = 'urutkan-jalur';
+    jalur.dataset.menaik = String(menaik);
+    jalurWrap.appendChild(jalur);
+
+    elGameArea.append(sumberWrap, jalurWrap);
+
+    // Buat 3 kotak jawaban
     for (let posisi = 0; posisi < level.length; posisi++) {
       const tempat = document.createElement('button');
       tempat.type = 'button';
       tempat.className = 'urutkan-tempat';
       tempat.setAttribute('aria-label', `Jawaban urutan ${posisi + 1}`);
-      tempat.innerHTML = `<span class="urutkan-label">${posisi + 1}. ${menaik ? 'Sedikit' : 'Banyak'} → ?</span>`;
+      const petunjukSlot = posisi === 0
+        ? (menaik ? 'Paling Sedikit' : 'Paling Banyak')
+        : (posisi === 2 ? (menaik ? 'Paling Banyak' : 'Paling Sedikit') : 'Tengah');
+
+      tempat.innerHTML = `
+        <span class="urutkan-nomor-slot">${posisi + 1}</span>
+        <span class="urutkan-label">${petunjukSlot}</span>
+      `;
       tempat.addEventListener('dragover', event => event.preventDefault());
       tempat.addEventListener('drop', event => {
         event.preventDefault();
         pasang(posisi, Number(event.dataTransfer?.getData('text/plain')));
       });
-      tempat.addEventListener('click', () => { if (dipilih !== null) pasang(posisi, dipilih); });
+      tempat.addEventListener('click', () => {
+        if (dipilih !== null) pasang(posisi, dipilih);
+      });
       jalur.appendChild(tempat);
     }
 
+    // Buat 3 kartu acak
     pilihanSoal.forEach(soal => {
       const kartu = document.createElement('button');
       kartu.type = 'button';
       kartu.className = 'urutkan-kartu';
       kartu.draggable = true;
       kartu.dataset.nilai = soal.nilai;
-      kartu.setAttribute('aria-label', `${soal.nilai} tetes hujan`);
       kartu.setAttribute('aria-label', `${soal.nilai} ${soal.nama}`);
-      kartu.innerHTML = `<span class="urutkan-tetes" aria-hidden="true">${soal.emoji.repeat(soal.nilai)}</span><span>${soal.nilai} ${soal.nama}</span>`;
-      kartu.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain', String(soal.nilai)));
+      kartu.innerHTML = `
+        <span class="urutkan-tetes" aria-hidden="true">${soal.emoji.repeat(soal.nilai)}</span>
+        <span class="urutkan-jumlah-badge">${soal.nilai} ${soal.nama}</span>
+      `;
+      kartu.addEventListener('dragstart', event => {
+        dipilih = soal.nilai;
+        event.dataTransfer.setData('text/plain', String(soal.nilai));
+      });
       kartu.addEventListener('click', () => {
-          dipilih = soal.nilai;
-          elPreview.textContent = `Dipilih ${soal.nilai} ${soal.nama}. Sentuh kotak jawaban urutan ${berikutnya + 1}.`;
-        });
+        sumber.querySelectorAll('.urutkan-kartu').forEach(k => k.classList.remove('terpilih'));
+        kartu.classList.add('terpilih');
+        dipilih = soal.nilai;
+        elPreview.innerHTML = `Dipilih <b>${soal.nilai} ${soal.nama}</b> — sentuh kotak nomor <b>${berikutnya + 1}</b> ya!`;
+      });
       sumber.appendChild(kartu);
     });
-  }
 
-  function pasang(posisi, nilai) {
-    if (posisi !== berikutnya || nilai !== urutanBenar[berikutnya]?.nilai) {
-      const menaik = jalur.dataset.menaik === 'true';
-      const arahCari = berikutnya === 0 ? (menaik ? 'paling sedikit' : 'paling banyak') : (menaik ? 'lebih banyak' : 'lebih sedikit');
-      elPreview.textContent = `Belum tepat. Cari ${arahCari} ${level[0].nama}.`;
-      bicara(elPreview.textContent);
-      return;
-    }
-    const kartu = sumber.querySelector(`[data-nilai="${nilai}"]`);
-    jalur.children[posisi].replaceChildren(kartu);
-    jalur.children[posisi].classList.add('terisi');
-    berikutnya++;
-    dipilih = null;
-    if (berikutnya < level.length) {
-      elPreview.textContent = `Benar! Sekarang cari ${level[berikutnya].nilai} tetes.`;
-      bicara(elPreview.textContent);
-    } else if (ronde < tahap) {
-      elPreview.textContent = `Tahap ${ronde} selesai! Jawabannya sudah terlihat. Tekan Lanjut tahap.`;
-      bicara(elPreview.textContent);
-      elGameArea.querySelectorAll('.urutkan-lanjut').forEach(tombol => tombol.remove());
-      const tombolLanjut = document.createElement('button');
-      tombolLanjut.type = 'button';
-      tombolLanjut.className = 'btn-aksi bg-biru urutkan-lanjut';
-      tombolLanjut.textContent = 'Lanjut tahap';
-      tombolLanjut.addEventListener('click', mulaiRonde, { once: true });
-      elGameArea.appendChild(tombolLanjut);
-    } else {
-      window.urutkanUkuranSelesai = true;
-      elPreview.textContent = 'Semua tahap selesai! Tekan Selesai untuk mendapat bintang.';
-      bicara(elPreview.textContent);
+    function pasang(posisi, nilai) {
+      if (posisi !== berikutnya || nilai !== urutanBenar[berikutnya]?.nilai) {
+        const arahCari = berikutnya === 0
+          ? (menaik ? 'paling sedikit' : 'paling banyak')
+          : (menaik ? 'lebih banyak' : 'lebih sedikit');
+        elPreview.innerHTML = `Belum tepat nih, cari yang <b>${arahCari}</b> ya! 😊`;
+        bicara(`Belum tepat. Cari yang ${arahCari}.`);
+        return;
+      }
+
+            const kartu = sumber.querySelector(`[data-nilai="${nilai}"]`);
+      if (!kartu || kartu.classList.contains('sudah-dipasang')) return;
+
+      // 1. Kloning kartu untuk dimasukkan ke kotak jawaban "Susun di Sini"
+      const salinan = kartu.cloneNode(true);
+      salinan.classList.remove('terpilih');
+      salinan.draggable = false;
+      jalur.children[posisi].replaceChildren(salinan);
+      jalur.children[posisi].classList.add('terisi');
+
+      // 2. Kartu asli tetap tinggal di "Pilih Kartu", tapi dibuat samar & terkunci
+      kartu.classList.remove('terpilih');
+      kartu.classList.add('sudah-dipasang');
+      kartu.draggable = false;
+
+      berikutnya++;
+      dipilih = null;
+
+      if (berikutnya < level.length) {
+        elPreview.innerHTML = `Hebat! Sekarang cari untuk kotak nomor <b>${berikutnya + 1}</b>! 💪`;
+        bicara('Benar! Lanjut lagi ya.');
+      } else if (ronde < tahap) {
+        elPreview.innerHTML = `Yeay! Tahap <b>${ronde}</b> selesai! 🎉`;
+        bicara(`Hebat! Tahap ${ronde} selesai!`, () => {
+          const tombolLanjut = document.createElement('button');
+          tombolLanjut.type = 'button';
+          tombolLanjut.className = 'btn-aksi bg-biru urutkan-lanjut';
+          tombolLanjut.textContent = 'Lanjut Tahap ➡';
+          tombolLanjut.addEventListener('click', mulaiRonde, { once: true });
+          elGameArea.appendChild(tombolLanjut);
+        });
+      } else {
+        window.urutkanUkuranSelesai = true;
+        elPreview.innerHTML = 'Yeay! Semua tahap selesai! 🌟🎉';
+        bicara('Hebat sekali! Semua tahap sudah selesai!', () => {
+          klaimBintang();
+        });
+      }
     }
   }
 
   mulaiRonde();
-}
-
-
-
-function renderCuaca() {
-  const topik = [
-    { nama: 'Cerah', emoji: '☀️', penjelasan: 'Matahari bersinar terang. Kita bisa bermain di luar, tetapi jangan lupa memakai topi.' },
-    { nama: 'Berawan', emoji: '☁️', penjelasan: 'Awan berkumpul di langit. Kadang matahari masih terlihat di balik awan.' },
-    { nama: 'Hujan', emoji: '🌧️', penjelasan: 'Air turun dari awan. Gunakan payung atau jas hujan, dan bermainlah di tempat aman.' },
-    { nama: 'Angin', emoji: '💨', penjelasan: 'Udara bergerak dan membuat daun bergoyang. Pegang topi agar tidak terbang.' },
-    { nama: 'Pelangi', emoji: '🌈', penjelasan: 'Pelangi dapat terlihat saat cahaya matahari bertemu titik-titik air.' },
-    { nama: 'Gunung', emoji: '⛰️', penjelasan: 'Gunung adalah bagian alam yang tinggi. Banyak tumbuhan dan hewan hidup di sekitarnya.' },
-    { nama: 'Sungai', emoji: '🏞️', penjelasan: 'Sungai adalah aliran air. Kita menjaga sungai dengan tidak membuang sampah ke dalamnya.' },
-    { nama: 'Pohon', emoji: '🌳', penjelasan: 'Pohon memberi tempat berteduh dan menjadi rumah bagi banyak hewan.' }
-  ];
-
-  elGameArea.replaceChildren();
-  elGameArea.className = 'grid-konten';
-  elPreview.textContent = 'Yuk amati cuaca dan alam! Pilih gambar untuk belajar.';
-  topik.forEach(item => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'card';
-    card.setAttribute('aria-label', `Pelajari ${item.nama}`);
-    card.innerHTML = `<span class="emoji" aria-hidden="true">${item.emoji}</span><span class="label">${item.nama}</span>`;
-    card.addEventListener('click', () => {
-      elPreview.textContent = item.penjelasan;
-      bicara(`${item.nama}. ${item.penjelasan}`);
-    });
-    elGameArea.appendChild(card);
-  });
-}
-
-function renderHitungBuah2() {
-  elGameArea.className = '';
-  const totalRonde = 5;
-  let ronde = 1;
-  let skor = 0;
-
-  function buatRonde() {
-    elGameArea.innerHTML = '';
-
-    // Pilih buah acak
-    const buah = dataBuah[Math.floor(Math.random() * dataBuah.length)];
-
-    // Buat dua jumlah yang PASTI berbeda (1 sampai 8)
-    const jumlahA = Math.floor(Math.random() * 8) + 1;
-    let jumlahB = Math.floor(Math.random() * 8) + 1;
-    while (jumlahB === jumlahA) {
-      jumlahB = Math.floor(Math.random() * 8) + 1;
-    }
-
-    // Acak pertanyaan: lebih banyak atau lebih sedikit
-    const tanyaBanyak = Math.random() < 0.5;
-    const jawabanBenar = tanyaBanyak
-      ? (jumlahA > jumlahB ? 'A' : 'B')
-      : (jumlahA < jumlahB ? 'A' : 'B');
-
-    const kataKunci = tanyaBanyak ? 'LEBIH BANYAK' : 'LEBIH SEDIKIT';
-    const kelasBadge = tanyaBanyak ? 'highlight-banyak' : 'highlight-sedikit';
-    const teksTanya = `Keranjang mana yang buah ${buah.nama}-nya ${kataKunci.toLowerCase()}?`;
-
-    const bintangPenuh = '⭐'.repeat(skor);
-    const bintangKosong = '⚪'.repeat(totalRonde - skor);
-
-    elPreview.innerHTML = `Ronde <b>${ronde}/${totalRonde}</b> — Klik buahnya kalau mau bantu hitung ya! 😊`;
-    bicara(teksTanya);
-
-    // Kotak soal
-    const infoBox = document.createElement('div');
-    infoBox.className = 'soal-banding-box';
-    infoBox.innerHTML = `
-      <div class="bar-bintang-ronde">${bintangPenuh}${bintangKosong}</div>
-      <div class="teks-soal">
-        Keranjang mana yang buah <b>${buah.nama}</b>-nya<br>
-        <span class="highlight-lebih ${kelasBadge}">${kataKunci}</span> ?
-      </div>
-      <button class="btn-dengar-lagi" id="btn-ulang-banding">🔊 Dengar Lagi</button>
-    `;
-    elGameArea.appendChild(infoBox);
-
-    infoBox.querySelector('#btn-ulang-banding').onclick = () => bicara(teksTanya);
-
-    // Grid 2 keranjang
-    const grid = document.createElement('div');
-    grid.className = 'grid-keranjang';
-
-    let kunci = false;
-
-    const dataKeranjang = [
-      { kode: 'A', jumlah: jumlahA },
-      { kode: 'B', jumlah: jumlahB }
-    ];
-
-    dataKeranjang.forEach(kr => {
-      const kartu = document.createElement('div');
-      kartu.className = 'kartu-keranjang';
-
-      const label = document.createElement('div');
-      label.className = 'label-keranjang';
-      label.textContent = `🧺 Keranjang ${kr.kode}`;
-      kartu.appendChild(label);
-
-      const isi = document.createElement('div');
-      isi.className = 'isi-keranjang';
-      let hitungan = 0;
-
-      for (let i = 0; i < kr.jumlah; i++) {
-        const span = document.createElement('span');
-        span.className = 'buah-di-keranjang';
-        span.textContent = buah.e;
-        span.onclick = () => {
-          if (!span.classList.contains('sudah-dihitung')) {
-            hitungan++;
-            span.classList.add('sudah-dihitung');
-            span.setAttribute('data-urutan', hitungan);
-            bicara(`${hitungan}`);
-          } else {
-            bicara(`${span.getAttribute('data-urutan')}`);
-          }
-        };
-        isi.appendChild(span);
-      }
-      kartu.appendChild(isi);
-
-      const btnPilih = document.createElement('button');
-      btnPilih.className = 'btn-pilih-keranjang';
-      btnPilih.textContent = `Pilih Keranjang ${kr.kode}`;
-      btnPilih.onclick = () => {
-        if (kunci) return;
-
-        if (kr.kode === jawabanBenar) {
-          kunci = true;
-          skor++;
-          kartu.classList.add('benar');
-          elPreview.innerHTML = `Hebat! Keranjang <b>${kr.kode}</b> isinya <b>${kr.jumlah}</b> ${buah.e} — ${kataKunci.toLowerCase()}! 🎉`;
-          bicara(`Hebat! Keranjang ${kr.kode} isinya ${kr.jumlah}, memang ${kataKunci.toLowerCase()}!`);
-
-          setTimeout(() => {
-            if (ronde < totalRonde) {
-              ronde++;
-              buatRonde();
-            } else {
-              klaimBintang();
-            }
-          }, 2400);
-        } else {
-          kartu.classList.remove('salah');
-          void kartu.offsetWidth;
-          kartu.classList.add('salah');
-          elPreview.innerHTML = `Coba bandingkan lagi ya, klik buahnya satu per satu! 😊`;
-          bicara(`Belum tepat. Ayo hitung lagi isi kedua keranjang ya!`);
-        }
-      };
-      kartu.appendChild(btnPilih);
-
-      grid.appendChild(kartu);
-    });
-
-    elGameArea.appendChild(grid);
-  }
-
-  buatRonde();
 }
 
 

@@ -1458,101 +1458,459 @@ body {
 }
 
 /* ==========================================
-   PERBAIKAN TOMBOL KOTAK 3D & KERANJANG (HARI 12)
+   GAYA MINI-GAME URUTKAN UKURAN (HARI 17 - VERSI 3D & KIDS FRIENDLY)
 ========================================== */
-.label-keranjang {
+#game-area.grid-konten.urutkan-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.urutkan-header-box {
+  width: 100%;
+  max-width: 860px;
+  background: linear-gradient(135deg, #fff9e6 0%, #ffe8a3 100%);
+  border: 6px dashed #ffa502;
+  border-radius: 32px;
+  padding: 18px 24px;
+  text-align: center;
+  box-shadow: 0 10px 0 rgba(255, 165, 2, 0.22), inset 0 6px 14px rgba(255, 255, 255, 0.9);
+}
+
+.urutkan-bar-bintang {
+  font-size: 2.2rem;
+  letter-spacing: 8px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.12));
+}
+
+.urutkan-judul {
+  margin: 0 0 8px 0;
+  font-family: 'Baloo 2', 'Comic Neue', cursive;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #e67e22;
+}
+
+.urutkan-pertanyaan {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
   font-family: 'Baloo 2', 'Comic Neue', cursive;
   font-size: 1.8rem;
   font-weight: 800;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ffa502, #ff9f43);
-  padding: 6px 26px;
+  color: #2f3542;
+  line-height: 1.35;
+}
+
+.urutkan-badge-arah {
+  display: inline-block;
+  padding: 3px 16px;
   border-radius: 50px;
-  margin-bottom: 14px;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+  color: #ffffff;
+  font-size: 1.55rem;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+  margin: 2px 4px;
 }
 
-.kartu-keranjang:first-child .label-keranjang {
-  background: linear-gradient(135deg, #54a0ff, #2e86de);
+.urutkan-badge-naik {
+  background: linear-gradient(135deg, #2ed573, #10ac84);
 }
 
-.isi-keranjang {
+.urutkan-badge-turun {
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+}
+
+/* Wadah label area */
+.urutkan-wrap {
+  width: 100%;
+  max-width: 860px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.urutkan-label-area {
+  font-family: 'Baloo 2', 'Comic Neue', cursive;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2f3542;
+  background: #ffffff;
+  padding: 5px 18px;
+  border-radius: 50px;
+  border: 3px solid #74b9ff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.urutkan-sumber {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  border: 5px dashed #54a0ff;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #f4faff 0%, #e6f4ff 100%);
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+.urutkan-jalur {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  border: 5px solid #2ed573;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #f2fff7 0%, #dff9eb 100%);
+  box-shadow: 0 10px 0 rgba(46, 213, 115, 0.2);
+}
+
+/* Kartu Benda 3D */
+.urutkan-kartu {
+  position: relative;
+  min-width: 0;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  min-height: 150px;
-  width: 100%;
-  padding: 16px;
-  margin-bottom: 20px;
-  background-color: #fff6e0;
-  border: 4px dashed #e1b12c;
-  border-radius: 22px;
-  box-sizing: border-box;
-}
-
-.kartu-keranjang:first-child .isi-keranjang {
-  background-color: #f0f7ff;
-  border-color: #74b9ff;
-}
-
-.buah-di-keranjang {
-  position: relative;
-  font-size: 3.6rem;
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.14));
-  transition: transform 0.15s ease;
-}
-
-/* TOMBOL KOTAK 3D TEBAL */
-.btn-pilih-keranjang {
-  width: 100%;
+  gap: 8px;
+  padding: 16px 12px;
+  border: 5px solid #ffa502;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+  color: #2f3542;
   font-family: 'Baloo 2', 'Comic Neue', cursive;
-  font-size: 1.55rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  color: #ffffff;
-  background: linear-gradient(180deg, #ffbe3b 0%, #ff9f43 100%);
-  border: 4px solid #ffffff;
-  border-radius: 18px; /* Bentuk kotak membulat 3D */
-  padding: 14px 20px;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.14), inset 0 6px 12px rgba(255, 255, 255, 0.9);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s, border-color 0.18s;
+}
+
+.urutkan-kartu:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.14);
+}
+
+.urutkan-kartu:active {
+  cursor: grabbing;
+  transform: translateY(4px) scale(0.96);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+}
+
+.urutkan-kartu.terpilih {
+  border-color: #ff4757;
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 0 0 6px #ffccd5, 0 12px 18px rgba(255, 71, 87, 0.35);
+}
+
+.urutkan-tetes {
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.12));
+}
+
+.urutkan-jumlah-badge {
+  background: #fff3cd;
+  border: 2px solid #ffa502;
+  color: #2f3542;
+  padding: 2px 12px;
+  border-radius: 50px;
+  font-size: 1.05rem;
+}
+
+/* Kotak Jawaban Urutan */
+.urutkan-tempat {
+  position: relative;
+  min-width: 0;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border: 4px dashed #10ac84;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #2f3542;
+  font-family: 'Baloo 2', 'Comic Neue', cursive;
+  font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 0 #c06c00, 0 12px 16px rgba(0, 0, 0, 0.15);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-  box-sizing: border-box;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.kartu-keranjang:first-child .btn-pilih-keranjang {
-  background: linear-gradient(180deg, #54a0ff 0%, #2e86de 100%);
-  box-shadow: 0 8px 0 #1b4f72, 0 12px 16px rgba(0, 0, 0, 0.15);
+.urutkan-tempat:hover:not(.terisi) {
+  background: #ffffff;
+  transform: scale(1.03);
 }
 
-.btn-pilih-keranjang:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 11px 0 #c06c00, 0 15px 18px rgba(0, 0, 0, 0.16);
+.urutkan-nomor-slot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ed573, #10ac84);
+  color: #ffffff;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #077b5e;
 }
 
-.kartu-keranjang:first-child .btn-pilih-keranjang:hover {
-  box-shadow: 0 11px 0 #1b4f72, 0 15px 18px rgba(0, 0, 0, 0.16);
+.urutkan-label {
+  font-size: 1.1rem;
+  color: #10ac84;
 }
 
-.btn-pilih-keranjang:active {
-  transform: translateY(6px);
-  box-shadow: 0 2px 0 #c06c00, 0 4px 8px rgba(0, 0, 0, 0.12);
-}
-
-.kartu-keranjang:first-child .btn-pilih-keranjang:active {
-  box-shadow: 0 2px 0 #1b4f72, 0 4px 8px rgba(0, 0, 0, 0.12);
-}
-
-.kartu-keranjang.benar .btn-pilih-keranjang {
-  background: linear-gradient(180deg, #2ed573 0%, #10ac84 100%);
+.urutkan-tempat.terisi {
+  border: 5px solid #2ed573;
+  background: linear-gradient(135deg, #e8fff1 0%, #c8f7dc 100%);
   box-shadow: 0 8px 0 #077b5e;
+  padding: 0;
+  cursor: default;
+  animation: lompatBenar 0.5s ease;
 }
 
-.kartu-keranjang.salah .btn-pilih-keranjang {
-  background: linear-gradient(180deg, #ff6b81 0%, #ff4757 100%);
-  box-shadow: 0 8px 0 #b33939;
+.urutkan-tempat .urutkan-kartu {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  transform: none;
 }
+
+.urutkan-lanjut {
+  margin-top: 6px;
+  font-size: 1.3rem !important;
+  padding: 14px 32px !important;
+}
+
+@media (max-width: 680px) {
+  .urutkan-sumber,
+  .urutkan-jalur {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .urutkan-pertanyaan {
+    font-size: 1.35rem;
+  }
+  .urutkan-badge-arah {
+    font-size: 1.25rem;
+  }
+  .urutkan-kartu,
+  .urutkan-tempat {
+    min-height: 92px;
+  }
+}
+/* =========================================================
+   UPGRADE VISUAL: 3D MODELING / CLAYMORPHISM STYLE
+   (Tanpa mengubah mekanisme game di app.js)
+========================================================= */
+
+/* 1. Latar Langit & Kedalaman Panggung */
+body {
+  background: radial-gradient(circle at 20% 20%, #a8e6ff 0%, #74b9ff 38%, #dff9fb 75%, #b8e994 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* 2. Panggung Utama (Container) seperti Papan 3D Tebal */
+.container {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 255, 0.94) 100%) !important;
+  border: 6px solid #ffffff !important;
+  border-radius: 38px !important;
+  box-shadow:
+    0 16px 0 rgba(46, 134, 222, 0.18),
+    0 26px 40px rgba(0, 0, 0, 0.14),
+    inset 0 8px 18px rgba(255, 255, 255, 1) !important;
+}
+
+/* 3. Header Atas: Judul & Lencana Bintang 3D */
+.brand-title {
+  font-size: clamp(2rem, 4.5vw, 3.1rem) !important;
+  letter-spacing: 1px !important;
+  filter: drop-shadow(0 6px 0 rgba(183, 21, 64, 0.35));
+}
+
+.badge-star {
+  background: linear-gradient(180deg, #fff9d6 0%, #ffe066 100%) !important;
+  border: 4px solid #ffffff !important;
+  box-shadow:
+    0 7px 0 #d49400,
+    0 12px 18px rgba(0, 0, 0, 0.15),
+    inset 0 4px 8px rgba(255, 255, 255, 0.9) !important;
+}
+
+.btn-icon {
+  background: linear-gradient(180deg, #ffffff 0%, #e6f4ff 100%) !important;
+  border: 4px solid #54a0ff !important;
+  box-shadow:
+    0 6px 0 #2e86de,
+    0 10px 16px rgba(0, 0, 0, 0.15),
+    inset 0 4px 8px rgba(255, 255, 255, 0.95) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.btn-icon:active {
+  transform: translateY(5px) !important;
+  box-shadow: 0 1px 0 #2e86de !important;
+}
+
+/* 4. Kartu Beranda 30 Hari (Gaya Balok Mainan 3D) */
+.card-hari {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%) !important;
+  border-width: 5px !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 10px 0 rgba(0, 0, 0, 0.14),
+    0 16px 22px rgba(0, 0, 0, 0.08),
+    inset 0 6px 12px rgba(255, 255, 255, 0.95) !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s !important;
+  overflow: hidden;
+}
+
+/* Pantulan cahaya 3D di bagian atas setiap kartu */
+.card-hari::before,
+.card::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 18%;
+  width: 64%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+  pointer-events: none;
+}
+
+.card-hari:not(.segera):hover {
+  transform: translateY(-7px) scale(1.04) !important;
+  box-shadow:
+    0 15px 0 rgba(0, 0, 0, 0.13),
+    0 22px 28px rgba(0, 0, 0, 0.12),
+    inset 0 6px 12px rgba(255, 255, 255, 1) !important;
+}
+
+.card-hari:not(.segera):active {
+  transform: translateY(6px) scale(0.96) !important;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.14),
+    0 6px 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card-hari.segera {
+  background: linear-gradient(180deg, #f3f5f8 0%, #e4e8ee 100%) !important;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.hari-emoji {
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.16));
+  transition: transform 0.2s ease;
+}
+
+.card-hari:not(.segera):hover .hari-emoji {
+  transform: scale(1.12) translateY(-3px);
+}
+
+/* 5. Semua Kartu Materi & Pilihan Game (Huruf, Angka, Profesi, Cuaca, Pola, dll.) */
+/* ==========================================
+   FIX WARNA KARTU HARI 3 & EFEK 3D (COPY-PASTE)
+========================================== */
+.card {
+  position: relative;
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0.06) 100%) !important;
+  border: 5px solid #dce6f2;
+  border-radius: 26px !important;
+  box-shadow:
+    0 9px 0 rgba(0, 0, 0, 0.14),
+    0 14px 20px rgba(0, 0, 0, 0.08),
+    inset 0 6px 12px rgba(255, 255, 255, 0.55) !important;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s, border-color 0.18s !important;
+  overflow: hidden;
+  user-select: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 18%;
+  width: 64%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50px;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.04) !important;
+  border-color: #ffa502;
+  box-shadow:
+    0 14px 0 rgba(0, 0, 0, 0.14),
+    0 20px 24px rgba(0, 0, 0, 0.12),
+    inset 0 6px 12px rgba(255, 255, 255, 0.7) !important;
+}
+
+.card:active {
+  transform: translateY(5px) scale(0.95) !important;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.14),
+    0 6px 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+/* 6. Kotak Preview Teks / Suara (Gaya Papan Pengumuman 3D) */
+#preview {
+  background: linear-gradient(180deg, #fffdf0 0%, #fff0b8 100%) !important;
+  border: 5px solid #ffffff !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 8px 0 #e6a800,
+    0 14px 22px rgba(0, 0, 0, 0.1),
+    inset 0 6px 12px rgba(255, 255, 255, 0.9) !important;
+  color: #2f3542 !important;
+}
+/* Kartu yang sudah dipasang: tetap tampil samar sebagai bayangan */
+.urutkan-kartu.sudah-dipasang {
+  opacity: 0.2;
+  filter: grayscale(60%);
+  border-style: dashed;
+  border-color: #b2bec3;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none; /* Tidak bisa diklik/diseret lagi */
+  transform: scale(0.96);
+}
+
+
+/* 7. Tombol Navigasi & Aksi 3D Empuk */
+.btn-kembali,
+.btn-selesai,
+.btn-aksi {
+  border: 4px solid #ffffff !important;
+  border-radius: 50px !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.btn-kembali {
+  background: linear-gradient(180deg, #ff8599 0%, #ff4757 100%) !important;
+  box-
