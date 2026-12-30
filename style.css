@@ -311,6 +311,317 @@ body {
 .profesi-kartu:active { transform: translateY(3px); }
 .profesi-kartu.benar { border-color: #287a48; background: #e2f5e8; }
 
+
+.puzzle-empat-area {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(12px, 3vw, 28px);
+  width: 100%;
+}
+
+#game-area:has(.puzzle-empat-area) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#game-area:has(.puzzle-empat-area) > .profesi-petunjuk {
+  grid-column: 1;
+}
+
+.puzzle-empat-panel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 22px);
+  border-radius: 18px;
+  text-align: center;
+}
+.puzzle-empat-panel h3 { margin: 0 0 6px; font-size: clamp(1rem, 2vw, 1.25rem); }
+.puzzle-empat-panel p { margin: 0 0 14px; color: #40566a; }
+.puzzle-empat-panel-soal { border: 2px solid #69a7c1; background: linear-gradient(145deg, #e4f5fc, #f7fcff); }
+.puzzle-empat-panel-jawaban { border: 2px solid #e4ad52; background: linear-gradient(145deg, #fff4dc, #fffaf0); }
+.puzzle-empat-panel .puzzle-empat-papan,
+.puzzle-empat-panel .puzzle-empat-potongan { margin-inline: auto; }
+.puzzle-empat-panel-jawaban .puzzle-empat-potongan-item { border-color: #cf9839; box-shadow: 0 3px 0 #e4c17e; }
+.puzzle-empat-panel-soal .puzzle-empat-slot { border-color: #6d9bb0; background-color: #d9edf5; }
+.puzzle-empat-panel-soal .puzzle-empat-slot:not(.terisi) { background-image: none !important; }
+.puzzle-empat-panel-soal .puzzle-empat-slot:not(.terisi)::after { content: '?'; display: grid; place-items: center; width: 100%; height: 100%; color: #6d9bb0; font-size: 2rem; font-weight: 800; }
+.puzzle-empat-panel-soal .puzzle-empat-slot.terisi::after { content: none; }
+
+.puzzle-empat-panel-jawaban .puzzle-empat-potongan-item { background-color: #fff; }
+.puzzle-empat-panel-jawaban .puzzle-empat-potongan-item.terpilih { outline-color: #d17a00; }
+.puzzle-empat-panel-jawaban .puzzle-empat-potongan-item:disabled { opacity: .35; cursor: default; }
+
+@media (max-width: 600px) {
+  .puzzle-empat-panel { padding: 12px; }
+}
+
+.puzzle-empat-papan,
+.puzzle-empat-potongan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.puzzle-empat-papan {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.puzzle-empat-gambar-utuh {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  margin: 0 auto;
+  grid-column: 1 / -1;
+  border-radius: 12px;
+}
+
+.puzzle-empat-slot,
+.puzzle-empat-potongan-item {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #b5c9d4;
+  border-radius: 8px;
+  background-color: #dce9ef;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+@keyframes puzzle-empat-berhasil {
+  0% { transform: scale(.88); filter: brightness(1.4); }
+  60% { transform: scale(1.08); filter: brightness(1.15); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.puzzle-empat-slot { background-size: 200% 200%; }
+.puzzle-empat-slot.terisi { border-color: #27834b; }
+.puzzle-empat-slot.puzzle-empat-berhasil {
+  animation: puzzle-empat-berhasil .5s ease-out;
+  box-shadow: 0 0 0 4px #40a96455;
+}
+.puzzle-empat-potongan-item { background-size: 200% 200%; cursor: grab; }
+.puzzle-empat-potongan-item:active { cursor: grabbing; }
+.puzzle-empat-potongan-item.terpilih { outline: 4px solid #f4a62a; outline-offset: 2px; }
+.puzzle-empat-salah { animation: siluet-salah-shake .4s ease; border-color: #c62828; }
+
+/* Kartu Hari 26: gambar jelas, panel timbul, peringatan setelah semua gambar. */
+#game-area:has(.hewan-berbahaya-kartu) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: stretch;
+}
+.hewan-berbahaya-kartu {
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid #f0b7b7;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fff 0%, #fff4f1 100%);
+  box-shadow: 0 7px 0 #d9bcbc, 0 11px 18px #593f3f24;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.hewan-berbahaya-kartu:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #d9bcbc, 0 15px 20px #593f3f2b;
+}
+.hewan-berbahaya-kartu:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #d9bcbc, 0 5px 10px #593f3f20;
+}
+.hewan-berbahaya-kartu img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+#game-area:has(.hewan-berbahaya-kartu) > .transportasi-peringatan {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hewan-berbahaya-kartu { transition: none; }
+}
+
+/* Game Hari 27: papan 4×4, urutan instruksi dan tombol ramah sentuh. */
+#game-area:has(.petualangan-panel) { grid-template-columns: minmax(0, 1fr); }
+.petualangan-panel {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 24px);
+  border: 3px solid #71c7a7;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #f4fff7, #fff9e9);
+  box-shadow: 0 8px 0 #58a884, 0 15px 28px #355f4b24;
+}
+.petualangan-panel h3 { margin: 6px 0 12px; color: #315b47; }
+.petualangan-papan {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  gap: 5px;
+  margin: 0 auto 16px;
+  padding: 8px;
+  border: 4px solid #4d9d77;
+  border-radius: 22px;
+  background: #bce8c9;
+  box-shadow: inset 0 3px 8px #36684a35, 0 5px 0 #347b59;
+}
+.petualangan-petak {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #a7dfaa, #7fc98d);
+  box-shadow: inset 0 -4px 0 #62ad76, 0 2px 3px #43644930;
+  font-size: clamp(1.4rem, 7vw, 3rem);
+}
+.petualangan-petak-krem {
+  background: linear-gradient(145deg, #fff0c1, #f7d98e);
+  box-shadow: inset 0 -4px 0 #e7c16d, 0 2px 3px #76633a30;
+}
+.petualangan-adik { animation: petualangan-pop .25s ease-out; }
+.petualangan-adik-gambar {
+  display: block;
+  width: 86%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #315b4770);
+}
+.petualangan-hewan-gambar {
+  display: block;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #3b302970);
+}
+.petualangan-tujuan {
+  align-content: center;
+  gap: 1px;
+  border: 2px solid #e8ad3f;
+  background: linear-gradient(145deg, #fff5bd, #ffd96d);
+  box-shadow: inset 0 -4px 0 #e8b94e, 0 2px 3px #76633a30;
+}
+.petualangan-tujuan-ikon { font-size: clamp(1.25rem, 6vw, 2.5rem); line-height: 1; }
+.petualangan-tujuan-nama { font-size: clamp(.55rem, 2vw, .78rem); font-weight: 800; line-height: 1.1; color: #5b4515; }
+.petualangan-urutan {
+  display: flex;
+  min-height: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 8px;
+  border: 2px dashed #d9ad58;
+  border-radius: 14px;
+  background: #fffdf6;
+  color: #64717a;
+}
+.petualangan-chip {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: #e6f4ff;
+  box-shadow: 0 3px 0 #9ac6e4;
+  font-size: 1.45rem;
+}
+.petualangan-kontrol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 350px;
+  margin: 0 auto 14px;
+}
+.petualangan-arah, .petualangan-jalan, .petualangan-ulang, .petualangan-lanjut {
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 800;
+}
+.petualangan-arah {
+  color: #fff;
+  background: linear-gradient(#57b8ed, #2686ce);
+  box-shadow: 0 5px 0 #1766a5;
+  font-size: 1.55rem;
+}
+.petualangan-arah:active, .petualangan-jalan:active, .petualangan-ulang:active { transform: translateY(3px); }
+.petualangan-aksi { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.petualangan-jalan, .petualangan-ulang, .petualangan-lanjut { padding: 10px 18px; }
+.petualangan-jalan, .petualangan-lanjut { color: #fff; background: linear-gradient(#55cd7b, #28a852); box-shadow: 0 5px 0 #218343; }
+.petualangan-ulang { color: #fff; background: linear-gradient(#57b8ed, #2686ce); box-shadow: 0 5px 0 #1766a5; }
+.petualangan-status { min-height: 1.5em; margin: 16px 0 0; color: #385b48; font-weight: 700; }
+.petualangan-goyang { animation: petualangan-goyang .4s ease; }
+@keyframes petualangan-pop { from { transform: scale(.7); } to { transform: scale(1); } }
+@keyframes petualangan-goyang { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .petualangan-adik, .petualangan-goyang { animation: none; } }
+@media (max-width: 480px) {
+  .petualangan-panel { padding: 12px; }
+  .petualangan-papan { gap: 3px; padding: 5px; }
+  .petualangan-petak { border-radius: 8px; }
+  .petualangan-kontrol { gap: 7px; }
+}
+
+@media (max-width: 600px) {
+  .puzzle-empat-area { grid-template-columns: 1fr; }
+  .puzzle-empat-papan,
+  .puzzle-empat-potongan { width: min(100%, 460px); justify-self: center; }
+}
+
+@keyframes siluet-benar-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08) rotate(-1deg); }
+  75% { transform: scale(.98) rotate(1deg); }
+  100% { transform: scale(1); }
+}
+
+.siluet-benar {
+  border-color: #238b45 !important;
+  background: linear-gradient(145deg, #b9f6ca, #e8fff0) !important;
+  box-shadow: 0 0 0 5px #50c87855, 0 8px 0 #27834b !important;
+  color: #14532d;
+  animation: siluet-benar-pop .55s ease;
+}
+
+@keyframes siluet-salah-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.siluet-salah {
+  border-color: #c62828 !important;
+  background: linear-gradient(145deg, #ffcdd2, #fff0f0) !important;
+  box-shadow: 0 0 0 4px #ef535055 !important;
+  color: #8e1717;
+  animation: siluet-salah-shake .4s ease;
+}
+
+.siluet-bayangan-salah {
+  animation: siluet-salah-shake .4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siluet-benar,
+  .siluet-salah,
+  .puzzle-empat-berhasil { animation: none; }
+}
+
+
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 button:focus-visible { outline: 3px solid #163f68; outline-offset: 3px; }
@@ -858,6 +1169,50 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Hari 12: dua kelompok buah ditampilkan dalam kartu yang konsisten. */
+#game-area.hitung-buah-2-game { grid-template-columns: minmax(0, 1fr); }
+.hitung-buah-2-kelompok {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 22px);
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+.hitung-buah-2-pilihan {
+  display: flex;
+  min-width: 0;
+  min-height: 190px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 3px solid #eab64d;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffdf4, #fff1cc);
+  box-shadow: 0 7px 0 #c88d28, 0 10px 18px #644b2524;
+  font: inherit;
+  font-weight: 700;
+}
+.hitung-buah-2-buah {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.hitung-buah-2-pilihan.benar { background: linear-gradient(145deg, #e2ffec, #b4f3ca); border-color: #2eaa59; }
+.hitung-buah-2-pilihan.salah { background: #ffe4e5; border-color: #d75057; }
+@media (max-width: 500px) {
+  .hitung-buah-2-kelompok { gap: 9px; }
+  .hitung-buah-2-pilihan { min-height: 145px; padding: 9px; border-radius: 16px; }
+  .hitung-buah-2-pilihan .label { font-size: .95rem; }
 }
 
 @keyframes munculBuah {
@@ -1785,6 +2140,143 @@ body {
     inset 0 6px 12px rgba(255, 255, 255, 0.95) !important;
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s !important;
   overflow: hidden;
+}
+
+/* Hari 23: kartu transportasi tidak memotong teks; peringatan menonjol di kanan. */
+#game-area.grid-konten:has(.transportasi-card) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+.transportasi-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 245px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-width: 2px;
+  border-radius: 18px;
+  color: #263548;
+  font: inherit;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: linear-gradient(145deg, #fff, #f5faff);
+  box-shadow: 0 5px 16px rgba(35, 48, 75, .10);
+}
+.transportasi-card:hover { transform: translateY(-3px); }
+.transportasi-card img { display: block; width: 100%; height: 145px; object-fit: contain; }
+.transportasi-nama { max-width: 100%; font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.transportasi-card .label { display: block; max-width: 100%; line-height: 1.35; white-space: normal; }
+.transportasi-favorit {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(100%, 440px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 2px solid #176b87;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #e7f7ff, #f3f0ff);
+  color: #173b58;
+  box-shadow: 0 5px 16px rgba(23, 107, 135, .14);
+}
+.transportasi-favorit strong { flex: 1; line-height: 1.45; }
+.transportasi-favorit > span:last-child { color: #426078; font-size: .9rem; line-height: 1.4; }
+.transportasi-favorit-ikon { flex: 0 0 auto; font-size: 1.7rem; }
+@media (max-width: 520px) {
+  .transportasi-favorit { align-items: flex-start; flex-wrap: wrap; }
+  .transportasi-favorit > span:last-child { margin-left: 42px; }
+}
+.transportasi-peringatan {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(100%, 440px);
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 16px 18px 16px 52px;
+  position: relative;
+  border: 2px solid #c2410c;
+  border-left-width: 8px;
+  border-radius: 14px;
+  background: #fff1e8;
+  color: #7c2d12;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  box-shadow: 0 5px 16px rgba(124, 45, 18, .16);
+}
+.transportasi-peringatan::before {
+  content: '!';
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c2410c;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+/* Hari 23: kartu rapi dan profesional, tetap selaras dengan tema anak */
+.card-hari.kartu-profesional {
+  border-width: 2px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #fff 0%, #fffaf0 100%) !important;
+  box-shadow: 0 4px 14px rgba(35, 48, 75, 0.10) !important;
+  min-height: 154px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px 14px;
+}
+
+.card-hari.kartu-profesional::before { display: none; }
+.card-hari.kartu-profesional:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 20px rgba(35, 48, 75, 0.14) !important;
+}
+.card-hari.kartu-profesional:active {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 3px 9px rgba(35, 48, 75, 0.12) !important;
+}
+.card-hari.kartu-profesional .badge-hari {
+  margin: 0;
+  color: #805600;
+  background: #fff1c2;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+.card-hari.kartu-profesional .hari-emoji {
+  margin: 2px 0;
+  font-size: 2.5rem;
+  filter: none;
+}
+.card-hari.kartu-profesional .hari-judul {
+  max-width: 15ch;
+  color: #263548;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.card-hari.kartu-profesional:focus-visible {
+  outline: 3px solid #163f68;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .card-hari.kartu-profesional { min-height: 138px; padding: 14px 10px; }
 }
 
 /* Pantulan cahaya 3D di bagian atas setiap kartu */

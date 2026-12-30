@@ -166,11 +166,11 @@ const daftar30Hari = [
   { hari: 20, id: 'musik', judul: 'Alat Musik', emoji: '🎸', warna: '#9b59b6', status: 'aktif' },
   { hari: 21, id: 'keluarga', judul: 'Mengenal Keluarga', emoji: '👨‍👩‍👧‍👦', warna: '#ff9f43', status: 'aktif' },
   { hari: 22, id: 'puzzle_hari', judul: 'Puzzle Huruf & Tebak Hari', emoji: '🧩', warna: '#ff4757', status: 'aktif' },
-  { hari: 23, id: 'angka_20', judul: 'Angka 11-20', emoji: '💯', warna: '#ffa502', status: 'segera' },
-  { hari: 24, id: 'lawan_kata', judul: 'Besar & Kecil', emoji: '🐘', warna: '#9b59b6', status: 'segera' },
-  { hari: 25, id: 'suku_kata', judul: 'Suku Kata BA-BI', emoji: '📖', warna: '#ff6b81', status: 'segera' },
-  { hari: 26, id: 'makanan', judul: 'Makanan Sehat', emoji: '🍚', warna: '#2ed573', status: 'segera' },
-  { hari: 27, id: 'kebersihan', judul: 'Cuci Tangan', emoji: '🧼', warna: '#1e90ff', status: 'segera' },
+  { hari: 23, id: 'transportasi', judul: 'Mengenal Alat Transportasi', emoji: '🚗', warna: '#ffa502', status: 'aktif' },
+  { hari: 24, id: 'tebak_siluet', judul: 'Tebak Gambar Siluet', emoji: '🕵️', warna: '#9b59b6', status: 'aktif' },
+  { hari: 25, id: 'puzzle_empat', judul: 'Puzzle 4 Bagian', emoji: '🧩', warna: '#ff6b81', status: 'aktif' },
+  { hari: 26, id: 'hewan_berbahaya', judul: 'Waspada Hewan Berbahaya', emoji: '⚠️', warna: '#e74c3c', status: 'aktif' },
+  { hari: 27, id: 'petualangan_adik', judul: 'Pulang Aman!', emoji: '🏡', warna: '#1e90ff', status: 'aktif' },
   { hari: 28, id: 'planet', judul: 'Luar Angkasa', emoji: '🚀', warna: '#5352ed', status: 'segera' },
   { hari: 29, id: 'tambah', judul: 'Tambah Sederhana', emoji: '➕', warna: '#ffa502', status: 'segera' },
   { hari: 30, id: 'kuis_akhir', judul: 'Kuis Taman TK', emoji: '🏆', warna: '#ff4757', status: 'segera' }
@@ -187,7 +187,7 @@ function renderBeranda() {
     const card = document.createElement(item.status === 'aktif' ? 'button' : 'div');
     if (item.status === 'aktif') card.type = 'button';
     const sudahSelesai = selesaiSet.has(item.id);
-    card.className = `card-hari ${item.status === 'segera' ? 'segera' : ''}`;
+    card.className = `card-hari ${item.status === 'segera' ? 'segera' : ''} ${item.id === 'transportasi' ? 'kartu-profesional' : ''}`;
     if (item.status === 'aktif') card.style.borderColor = item.warna;
 
     card.innerHTML = `
@@ -256,6 +256,11 @@ function bukaMateri(item) {
   else if (item.id === 'musik') renderMusik();
   else if (item.id === 'keluarga') renderKeluarga();
   else if (item.id === 'puzzle_hari') renderPuzzleHari();
+  else if (item.id === 'transportasi') renderTransportasi();
+  else if (item.id === 'tebak_siluet') renderTebakSiluet();
+  else if (item.id === 'puzzle_empat') renderPuzzleEmpat();
+  else if (item.id === 'hewan_berbahaya') renderHewanBerbahaya();
+  else if (item.id === 'petualangan_adik') renderPetualanganAdik();
 }
 
 function renderHuruf() {
@@ -862,6 +867,84 @@ function renderMemoriCampur() {
 // ==========================================
 // MINI-GAME: HITUNG BUAH 2 - BANDINGKAN JUMLAH (HARI 12)
 // ==========================================
+function renderHitungBuah2() {
+  const rondeTotal = 5;
+  let ronde = 0;
+  let skor = 0;
+  const buahTersedia = dataBuah.slice(0, 8);
+
+  function tampilkanRonde() {
+    elGameArea.replaceChildren();
+    const buah = buahTersedia[Math.floor(Math.random() * buahTersedia.length)];
+    ronde++;
+    const lebihSedikit = ronde % 2 === 0;
+    const targetHubungan = lebihSedikit ? 'lebih sedikit' : 'lebih banyak';
+    const jawaban = ronde % 2 === 1 ? 'kiri' : 'kanan';
+    const jumlahSedikit = Math.floor(Math.random() * 4) + 1;
+    const jumlahBanyak = Math.floor(Math.random() * (5 - jumlahSedikit)) + jumlahSedikit + 1;
+    const jumlahKiri = jawaban === 'kiri'
+      ? (lebihSedikit ? jumlahSedikit : jumlahBanyak)
+      : (lebihSedikit ? jumlahBanyak : jumlahSedikit);
+    const jumlahKanan = jawaban === 'kanan'
+      ? (lebihSedikit ? jumlahSedikit : jumlahBanyak)
+      : (lebihSedikit ? jumlahBanyak : jumlahSedikit);
+    const penjelasan = `Kelompok ${jawaban} memiliki ${jumlahKiri > jumlahKanan ? Math.max(jumlahKiri, jumlahKanan) : Math.min(jumlahKiri, jumlahKanan)} buah dan merupakan kelompok yang ${targetHubungan}.`;
+    
+    elPreview.textContent = `Ronde ${ronde} dari ${rondeTotal}. Pilih kelompok yang jumlahnya ${targetHubungan}.`;
+    const pertanyaan = document.createElement('p');
+    pertanyaan.className = 'profesi-petunjuk';
+    pertanyaan.style.gridColumn = '1 / -1';
+    pertanyaan.textContent = `Ronde ${ronde}/${rondeTotal} — Mana yang ${targetHubungan}?`;
+    elGameArea.appendChild(pertanyaan);
+
+    const kelompok = document.createElement('div');
+    kelompok.className = 'hitung-buah-2-kelompok';
+    [['kiri', jumlahKiri], ['kanan', jumlahKanan]].forEach(([sisi, jumlah]) => {
+      const tombol = document.createElement('button');
+      tombol.type = 'button';
+      tombol.className = 'hitung-buah-2-pilihan';
+      tombol.setAttribute('aria-label', `Kelompok ${sisi}: ${jumlah} ${buah.nama}`);
+      tombol.innerHTML = `<span class="hitung-buah-2-buah" aria-hidden="true">${buah.e.repeat(jumlah)}</span><span class="label">Kelompok ${sisi}</span>`;
+      tombol.addEventListener('click', () => {
+        kelompok.querySelectorAll('button').forEach(item => { item.disabled = true; });
+        if (sisi === jawaban) {
+          skor++;
+          tombol.classList.add('benar');
+          elPreview.textContent = `Benar! ${penjelasan}`;
+          bicara(`Benar! ${penjelasan}`);
+        } else {
+          tombol.classList.add('salah');
+          elPreview.textContent = `Belum tepat. ${penjelasan}`;
+          bicara(`Belum tepat. ${penjelasan}`);
+          kelompok.querySelectorAll('button').forEach(item => {
+            if (item.getAttribute('aria-label').includes(`Kelompok ${jawaban}:`)) item.classList.add('benar');
+          });
+        }
+        const lanjut = document.createElement('button');
+        lanjut.type = 'button';
+        lanjut.className = 'btn-aksi bg-hijau';
+        lanjut.textContent = ronde < rondeTotal ? 'Lanjut' : 'Lihat Hasil';
+        lanjut.addEventListener('click', () => {
+          if (ronde < rondeTotal) tampilkanRonde();
+          else {
+            elGameArea.replaceChildren();
+            const hasil = `Selesai! Kamu mendapat ${skor} dari ${rondeTotal} jawaban benar.`;
+            elPreview.textContent = hasil;
+            bicara(hasil, klaimBintang);
+          }
+        }, { once: true });
+        elGameArea.appendChild(lanjut);
+      }, { once: true });
+      kelompok.appendChild(tombol);
+    });
+    elGameArea.appendChild(kelompok);
+  }
+
+  elGameArea.className = 'grid-konten hitung-buah-2-game';
+  elPreview.textContent = 'Bandingkan jumlah buah. Ketuk kelompok yang lebih banyak atau lebih sedikit sesuai pertanyaan.';
+  tampilkanRonde();
+}
+
 // Pengenalan profesi Hari 13, mengikuti pola materi Hari 9.
 function renderProfesi() {
   const profesi = [
@@ -894,6 +977,35 @@ function renderProfesi() {
       bicara(`${item.nama}. Memakai ${item.alat}. Tugasnya ${item.tugas}.`);
     });
     elGameArea.appendChild(card);
+  });
+}
+
+function renderCuaca() {
+  const materi = [
+    { nama: 'Cerah', emoji: '☀️', penjelasan: 'Matahari bersinar terang. Kita tetap minum air dan berteduh jika terasa panas.' },
+    { nama: 'Berawan', emoji: '☁️', penjelasan: 'Awan terlihat di langit. Awan dapat bergerak mengikuti angin.' },
+    { nama: 'Hujan', emoji: '🌧️', penjelasan: 'Air turun dari awan. Saat hujan deras, bermainlah di dalam rumah bersama orang dewasa.' },
+    { nama: 'Berangin', emoji: '🍃', penjelasan: 'Angin membuat daun bergerak. Jauhi pohon atau benda yang tampak akan jatuh.' },
+    { nama: 'Pelangi', emoji: '🌈', penjelasan: 'Pelangi kadang terlihat saat matahari bersinar setelah hujan.' },
+    { nama: 'Bunga', emoji: '🌼', penjelasan: 'Bunga tumbuh dari tanaman. Kita dapat merawatnya dengan air dan cahaya matahari.' },
+    { nama: 'Pohon', emoji: '🌳', penjelasan: 'Pohon memberi tempat teduh dan menjadi rumah bagi beberapa hewan.' },
+    { nama: 'Petir', emoji: '⚡', penjelasan: 'Petir muncul saat badai. Segera masuk ke bangunan bersama orang dewasa dan jauhi tempat terbuka.' }
+  ];
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten';
+  elPreview.textContent = 'Kenali cuaca dan alam. Ketuk kartu untuk mendengar penjelasannya.';
+
+  materi.forEach(item => {
+    const kartu = document.createElement('button');
+    kartu.type = 'button';
+    kartu.className = 'card';
+    kartu.setAttribute('aria-label', `${item.nama}. ${item.penjelasan}`);
+    kartu.innerHTML = `<span class="emoji" aria-hidden="true">${item.emoji}</span><span class="label">${item.nama}</span>`;
+    kartu.addEventListener('click', () => {
+      elPreview.textContent = `${item.nama}: ${item.penjelasan}`;
+      bicara(`${item.nama}. ${item.penjelasan}`);
+    });
+    elGameArea.appendChild(kartu);
   });
 }
 
@@ -1112,13 +1224,13 @@ function renderKeluarga() {
   elGameArea.innerHTML = '';
   elGameArea.className = 'grid-konten';
   const anggota = [
-    { nama: 'Kakek', panggilan: 'Eyang Kakung', emoji: '👴', warna: '#27ae60', peran: 'Kakek adalah ayah dari Ayah atau Ibu.' },
-    { nama: 'Nenek', panggilan: 'Eyang Putri', emoji: '👵', warna: '#d35400', peran: 'Nenek adalah ibu dari Ayah atau Ibu.' },
-    { nama: 'Ayah', panggilan: 'Papa', emoji: '👨', warna: '#2980b9', peran: 'Ayah adalah orang tua yang menyayangi dan menjaga kita.' },
-    { nama: 'Ibu', panggilan: 'Mama', emoji: '👩', warna: '#e84393', peran: 'Ibu adalah orang tua yang menyayangi dan menjaga kita.' },
-    { nama: 'Kakak', panggilan: 'Kak', emoji: '🧑', warna: '#8e44ad', peran: 'Kakak adalah saudara yang lebih tua.' },
-    { nama: 'Adik', panggilan: 'Dik', emoji: '👶', warna: '#16a085', peran: 'Adik adalah saudara yang lebih muda.' },
-    { nama: 'Aku', panggilan: 'Diriku', emoji: '🧒', warna: '#e67e22', peran: 'Aku juga anggota keluarga yang disayangi.' }
+    { nama: 'Kakek', gambar: 'kakek.png', panggilan: 'Eyang Kakung', warna: '#27ae60', peran: 'Kakek adalah ayah dari Ayah atau Ibu.' },
+    { nama: 'Nenek', gambar: 'nenek.png', panggilan: 'Eyang Putri', warna: '#d35400', peran: 'Nenek adalah ibu dari Ayah atau Ibu.' },
+    { nama: 'Ayah', gambar: 'ayah.png', panggilan: 'Papa', warna: '#2980b9', peran: 'Ayah adalah orang tua yang menyayangi dan menjaga kita.' },
+    { nama: 'Ibu', gambar: 'ibu.png', panggilan: 'Mama', warna: '#e84393', peran: 'Ibu adalah orang tua yang menyayangi dan menjaga kita.' },
+    { nama: 'Kakak', gambar: 'kakak.png', panggilan: 'Kak', warna: '#8e44ad', peran: 'Kakak adalah saudara yang lebih tua.' },
+    { nama: 'Adik', gambar: 'adik.png', panggilan: 'Dik', warna: '#16a085', peran: 'Adik adalah saudara yang lebih muda.' },
+    { nama: 'Aku', gambar: 'aku.png', panggilan: 'Diriku', warna: '#e67e22', peran: 'Aku juga anggota keluarga yang disayangi.' }
   ];
   elPreview.innerHTML = 'Keluarga setiap anak bisa berbeda. Ketuk satu kartu, atau bacakan semuanya bersama-sama.';
   const bacaSemua = document.createElement('button');
@@ -1144,13 +1256,519 @@ function renderKeluarga() {
     card.style.borderColor = item.warna;
     card.style.setProperty('background', `linear-gradient(145deg, ${item.warna} 0%, ${item.warna}cc 100%)`, 'important');
     card.style.boxShadow = '0 6px 0 rgba(35, 48, 75, 0.16)';
-    card.innerHTML = `<span class="big-text" style="color:#fff;font-size:1.4rem;text-shadow:0 2px 2px #3338">${item.nama}</span><span class="emoji" style="font-size:2.5rem">${item.emoji}</span><span class="label" style="color:#fff;text-shadow:0 1px 2px #3338">Contoh panggilan: ${item.panggilan}</span>`;
+    card.innerHTML = `<span class="big-text" style="color:#fff;font-size:1.4rem;text-shadow:0 2px 2px #3338">${item.nama}</span><img src="gambar/${item.gambar}" alt="Ilustrasi ${item.nama}" loading="lazy" style="width:100%;height:160px;object-fit:contain"><span class="label" style="color:#fff;text-shadow:0 1px 2px #3338">Contoh panggilan: ${item.panggilan}</span>`;
     card.onclick = () => {
-      elPreview.innerHTML = `<span style="font-size:2rem">${item.emoji}</span> <b>${item.nama}</b>, bisa dipanggil <b>${item.panggilan}</b>. ${item.peran}`;
+      elPreview.innerHTML = `<img src="gambar/${item.gambar}" alt="Ilustrasi ${item.nama}" style="width:72px;height:72px;object-fit:contain;vertical-align:middle"> <b>${item.nama}</b>, bisa dipanggil <b>${item.panggilan}</b>. ${item.peran}`;
       bicara(`${item.nama}, bisa dipanggil ${item.panggilan}. ${item.peran}`);
     };
     elGameArea.appendChild(card);
   });
+}
+
+function renderTebakSiluet() {
+  const gambar = [
+    { nama: 'Kakek', file: 'kakek.png' }, { nama: 'Nenek', file: 'nenek.png' },
+    { nama: 'Ayah', file: 'ayah.png' }, { nama: 'Ibu', file: 'ibu.png' },
+    { nama: 'Kakak', file: 'kakak.png' }, { nama: 'Adik', file: 'adik.png' },
+    { nama: 'Aku', file: 'aku.png' }
+  ];
+  const jumlahRonde = 5;
+  let ronde = 0;
+  const dipakai = new Set();
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten';
+
+  function mulaiRonde() {
+    if (ronde >= jumlahRonde) {
+      elGameArea.replaceChildren();
+      const selesai = document.createElement('p');
+      selesai.className = 'profesi-petunjuk';
+      selesai.textContent = 'Hebat! Semua siluet berhasil ditebak! 🌟';
+      elGameArea.appendChild(selesai);
+      elPreview.textContent = selesai.textContent;
+      bicara('Hebat! Semua gambar siluet berhasil ditebak!', klaimBintang);
+      return;
+    }
+
+    let jawaban;
+    const tersedia = gambar.filter(item => !dipakai.has(item.nama));
+    jawaban = tersedia[Math.floor(Math.random() * tersedia.length)];
+    dipakai.add(jawaban.nama);
+    const pilihan = [jawaban];
+    while (pilihan.length < 3) {
+      const calon = gambar[Math.floor(Math.random() * gambar.length)];
+      if (!pilihan.some(item => item.nama === calon.nama)) pilihan.push(calon);
+    }
+    pilihan.sort(() => Math.random() - 0.5);
+    ronde++;
+
+    elGameArea.replaceChildren();
+    const judul = document.createElement('p');
+    judul.className = 'profesi-petunjuk';
+    judul.textContent = `Tebak siluet: ${ronde} dari ${jumlahRonde}`;
+    const bayangan = document.createElement('img');
+    bayangan.src = `gambar/${jawaban.file}`;
+    bayangan.alt = 'Siluet hitam, gambar apakah ini?';
+    bayangan.style.cssText = 'display:block;width:min(100%,300px);height:250px;object-fit:contain;margin:0 auto 18px;filter:brightness(0)';
+    bayangan.onerror = () => { bayangan.alt = 'Gambar siluet tidak dapat dimuat'; };
+    judul.style.gridColumn = '1 / -1';
+    bayangan.style.gridColumn = '1 / -1';
+    const opsiWrap = document.createElement('div');
+    opsiWrap.style.cssText = 'grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;width:100%';
+    elGameArea.append(judul, bayangan, opsiWrap);
+    elPreview.textContent = 'Lihat bentuk hitamnya, lalu pilih gambar yang cocok di bawah.';
+
+    pilihan.forEach(item => {
+      const tombol = document.createElement('button');
+      tombol.type = 'button';
+      tombol.className = 'card';
+      tombol.style.cssText = 'min-height:220px;padding:18px;font-size:1.25rem;font-weight:700';
+      tombol.innerHTML = `<img src="gambar/${item.file}" alt="${item.nama}" loading="lazy" style="display:block;width:100%;height:165px;object-fit:contain;margin:0 auto 10px"><span>${item.nama}</span>`;
+      tombol.addEventListener('click', () => {
+        if (item === jawaban) {
+          tombol.disabled = true;
+          tombol.classList.add('siluet-benar');
+          bayangan.style.transition = 'filter 1.2s ease';
+          bayangan.style.filter = 'brightness(1)';
+          bayangan.alt = `Gambar ${jawaban.nama}`;
+          elPreview.textContent = `Benar! Ini ${jawaban.nama}. 🎉`;
+          bicara(`Benar! Ini ${jawaban.nama}.`, () => setTimeout(mulaiRonde, 1000));
+        } else {
+          tombol.disabled = true;
+          tombol.classList.add('siluet-salah');
+          bayangan.classList.remove('siluet-bayangan-salah');
+          void bayangan.offsetWidth;
+          bayangan.classList.add('siluet-bayangan-salah');
+          elPreview.textContent = 'Belum tepat, coba pilihan lain ya!';
+          bicara('Belum tepat, coba lagi ya.');
+        }
+      }, { once: true });
+      opsiWrap.appendChild(tombol);
+    });
+  }
+
+  mulaiRonde();
+}
+
+function renderPuzzleEmpat() {
+  const daftar = ['puzzel1.png', 'puzzel2.png', 'puzzel3.png'];
+  let tahap = 0;
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten';
+
+  function tampilkan() {
+    const file = daftar[tahap];
+    let pilihan = null;
+    let sentuhanBagian = null;
+    const terpasang = new Set();
+    elGameArea.replaceChildren();
+    const judul = document.createElement('p');
+    judul.className = 'profesi-petunjuk';
+    judul.style.gridColumn = '1 / -1';
+    judul.textContent = `Puzzle ${tahap + 1} dari ${daftar.length} — pasangkan 4 bagian`;
+    const papan = document.createElement('div');
+    papan.className = 'puzzle-empat-papan';
+    const soalPanel = document.createElement('section');
+    soalPanel.className = 'puzzle-empat-panel puzzle-empat-panel-soal';
+    soalPanel.innerHTML = '<h3>🧩 Papan Puzzle</h3><p>Letakkan potongan pada tempat yang cocok.</p>';
+    soalPanel.appendChild(papan);
+    const potongan = document.createElement('div');
+    potongan.className = 'puzzle-empat-potongan';
+    const jawabanPanel = document.createElement('section');
+    jawabanPanel.className = 'puzzle-empat-panel puzzle-empat-panel-jawaban';
+    jawabanPanel.innerHTML = '<h3>✋ Pilihan Potongan</h3><p>Seret potongan ke papan.</p>';
+    jawabanPanel.appendChild(potongan);
+    const areaPuzzle = document.createElement('div');
+    areaPuzzle.className = 'puzzle-empat-area';
+    areaPuzzle.append(soalPanel, jawabanPanel);
+    elGameArea.append(judul, areaPuzzle);
+    elPreview.textContent = 'Pilih potongan gambar, lalu pilih tempat yang cocok di papan.';
+    areaPuzzle.addEventListener('pointerdown', event => {
+      const sumber = event.target.closest('.puzzle-empat-potongan-item');
+      if (event.pointerType === 'touch' && sumber && potongan.contains(sumber) && !sumber.disabled) {
+        sentuhanBagian = Number(sumber.dataset.bagian);
+      }
+    });
+    areaPuzzle.addEventListener('pointerup', event => {
+      if (sentuhanBagian === null) return;
+      const bagian = sentuhanBagian;
+      sentuhanBagian = null;
+      const tujuan = document.elementFromPoint(event.clientX, event.clientY)?.closest('.puzzle-empat-slot');
+      if (tujuan && papan.contains(tujuan)) pasang(bagian, Number(tujuan.dataset.bagian), tujuan);
+    });
+    areaPuzzle.addEventListener('pointercancel', () => { sentuhanBagian = null; });
+
+    const urutan = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+    const buatBagian = (bagian, kelas) => {
+      const tombol = document.createElement('button');
+      tombol.type = 'button';
+      tombol.className = kelas;
+      tombol.setAttribute('aria-label', `Potongan puzzle ${bagian + 1}`);
+      const posisi = `${bagian % 2 ? '100%' : '0%'} ${bagian > 1 ? '100%' : '0%'}`;
+      tombol.dataset.bagian = bagian;
+      tombol.style.backgroundImage = `url("gambar/${file}")`;
+      tombol.style.backgroundPosition = posisi;
+      tombol.style.backgroundSize = '200% 200%';
+      if (kelas === 'puzzle-empat-potongan-item') {
+        tombol.draggable = true;
+        tombol.addEventListener('dragstart', event => {
+          event.dataTransfer.setData('text/plain', String(bagian));
+          event.dataTransfer.effectAllowed = 'move';
+        });
+      } else {
+        tombol.addEventListener('dragover', event => event.preventDefault());
+        tombol.addEventListener('drop', event => {
+          event.preventDefault();
+          pasang(Number(event.dataTransfer.getData('text/plain')), bagian, tombol);
+        });
+      }
+      tombol.addEventListener('click', () => {
+        if (kelas === 'puzzle-empat-potongan-item') {
+          if (terpasang.has(bagian)) return;
+          pilihan = bagian;
+          potongan.querySelectorAll('button').forEach(b => b.classList.remove('terpilih'));
+          tombol.classList.add('terpilih');
+          elPreview.textContent = 'Sekarang pilih tempat potongan ini di papan.';
+          return;
+        }
+        if (pilihan === null) return;
+        pasang(pilihan, bagian, tombol);
+      });
+      return tombol;
+    };
+
+    function pasang(sumberBagian, bagian, slot) {
+      if (terpasang.has(bagian)) return;
+      if (sumberBagian !== bagian) {
+        elPreview.textContent = 'Belum cocok, coba tempat lain ya!';
+        bicara('Belum cocok, coba tempat lain ya.');
+        slot.classList.add('puzzle-empat-salah');
+        setTimeout(() => slot.classList.remove('puzzle-empat-salah'), 450);
+        return;
+      }
+      slot.classList.add('terisi', 'puzzle-empat-berhasil');
+      slot.disabled = true;
+      // Hilangkan semua garis dan efek tepi di antara potongan yang sudah benar.
+      slot.style.border = '0';
+      slot.style.borderRadius = '0';
+      slot.style.boxShadow = 'none';
+      slot.style.animation = 'none';
+      terpasang.add(bagian);
+      pilihan = null;
+      potongan.querySelectorAll('button').forEach(b => b.classList.remove('terpilih'));
+      const item = potongan.querySelector(`[data-bagian="${bagian}"]`);
+      if (item) item.disabled = true;
+      elPreview.textContent = `Bagus! ${terpasang.size} dari 4 potongan sudah terpasang.`;
+      bicara('Bagus! Potongannya cocok.');
+      if (terpasang.size === 4) {
+        const gambarUtuh = document.createElement('img');
+        gambarUtuh.src = `gambar/${file}`;
+        gambarUtuh.alt = 'Gambar puzzle yang sudah tersusun lengkap';
+        gambarUtuh.className = 'puzzle-empat-gambar-utuh';
+        areaPuzzle.replaceChildren(gambarUtuh);
+        if (tahap < daftar.length - 1) {
+          elPreview.textContent = 'Hebat! Puzzle selesai. Lanjut ke gambar berikutnya!';
+          bicara('Hebat! Puzzle selesai.', () => {
+            tahap++;
+            tampilkan();
+          });
+        } else {
+          elPreview.textContent = 'Hebat! Semua puzzle selesai!';
+          bicara('Hebat! Semua puzzle selesai!', klaimBintang);
+        }
+      }
+    }
+
+    for (let bagian = 0; bagian < 4; bagian++) papan.appendChild(buatBagian(bagian, 'puzzle-empat-slot'));
+    urutan.forEach(bagian => {
+      const tombol = buatBagian(bagian, 'puzzle-empat-potongan-item');
+      tombol.dataset.bagian = bagian;
+      potongan.appendChild(tombol);
+    });
+  }
+
+  tampilkan();
+}
+
+function renderPetualanganAdik() {
+  const level = [
+    { start: 12, tujuan: 3, bahaya: [5, 10, 14], nama: 'Menuju Rumah', tujuanEmoji: '🏠', tujuanNama: 'Rumah' },
+    { start: 12, tujuan: 2, bahaya: [4, 6, 11, 13], nama: 'Menuju Sekolah', tujuanEmoji: '🏫', tujuanNama: 'Sekolah' },
+    { start: 12, tujuan: 0, bahaya: [5, 7, 10, 14], nama: 'Menuju Taman', tujuanEmoji: '🌳', tujuanNama: 'Taman' },
+    { start: 15, tujuan: 0, bahaya: [6, 9, 13], nama: 'Menuju Perpustakaan', tujuanEmoji: '📚', tujuanNama: 'Perpustakaan' },
+    { start: 15, tujuan: 3, bahaya: [5, 8, 10, 13], nama: 'Menuju Rumah dengan Aman', tujuanEmoji: '🏠', tujuanNama: 'Rumah' }
+  ];
+  let tahap = 0;
+  let posisi = level[0].start;
+  let antrean = [];
+  let sedangJalan = false;
+  let konteksLangkah = null;
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten';
+
+  function bunyiLangkah() {
+    if (!suaraAktif) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    try {
+      konteksLangkah ||= new AudioContext();
+      if (konteksLangkah.state === 'suspended') konteksLangkah.resume();
+      const nada = konteksLangkah.createOscillator();
+      const volume = konteksLangkah.createGain();
+      const mulai = konteksLangkah.currentTime;
+      nada.type = 'sine';
+      nada.frequency.setValueAtTime(520, mulai);
+      nada.frequency.exponentialRampToValueAtTime(330, mulai + 0.09);
+      volume.gain.setValueAtTime(0.0001, mulai);
+      volume.gain.exponentialRampToValueAtTime(0.07, mulai + 0.012);
+      volume.gain.exponentialRampToValueAtTime(0.0001, mulai + 0.1);
+      nada.connect(volume);
+      volume.connect(konteksLangkah.destination);
+      nada.start(mulai);
+      nada.stop(mulai + 0.11);
+    } catch { /* Audio langkah hanya efek tambahan; game tetap berjalan tanpa audio. */ }
+  }
+
+  function gambarPapan() {
+    const data = level[tahap];
+    papan.replaceChildren();
+    for (let i = 0; i < 16; i++) {
+      const petak = document.createElement('div');
+      petak.className = `petualangan-petak ${(Math.floor(i / 4) + i % 4) % 2 ? 'petualangan-petak-krem' : ''}`;
+      petak.setAttribute('role', 'img');
+      petak.setAttribute('aria-label', `Petak ${Math.floor(i / 4) + 1}, ${i % 4 + 1}`);
+      if (i === data.tujuan) {
+        petak.classList.add('petualangan-tujuan');
+        const ikon = document.createElement('span');
+        ikon.className = 'petualangan-tujuan-ikon';
+        ikon.textContent = data.tujuanEmoji;
+        const nama = document.createElement('span');
+        nama.className = 'petualangan-tujuan-nama';
+        nama.textContent = data.tujuanNama;
+        petak.append(ikon, nama);
+        petak.setAttribute('aria-label', `Tujuan: ${data.tujuanNama}`);
+      } else if (data.bahaya.includes(i)) {
+        const hewan = document.createElement('img');
+        hewan.src = `gambar/${['singa.png', 'buaya.png', 'ulat.png'][data.bahaya.indexOf(i) % 3]}`;
+        hewan.alt = 'Hewan buas, hindari';
+        hewan.className = 'petualangan-hewan-gambar';
+        hewan.onerror = () => { hewan.replaceWith(document.createTextNode(['🦁', '🐊', '🐍'][data.bahaya.indexOf(i) % 3])); };
+        petak.setAttribute('aria-label', 'Hewan buas, hindari');
+        petak.appendChild(hewan);
+      }
+      if (i === posisi) {
+        petak.replaceChildren();
+        petak.classList.add('petualangan-adik');
+        petak.setAttribute('aria-label', 'Posisi Adik');
+        const gambarAdik = document.createElement('img');
+        gambarAdik.src = 'gambar/adik.png';
+        gambarAdik.alt = 'Adik';
+        gambarAdik.className = 'petualangan-adik-gambar';
+        gambarAdik.onerror = () => { gambarAdik.replaceWith(document.createTextNode('🧒')); };
+        petak.appendChild(gambarAdik);
+      }
+      papan.appendChild(petak);
+    }
+  }
+
+  const judul = document.createElement('p');
+  judul.className = 'profesi-petunjuk';
+  judul.style.gridColumn = '1 / -1';
+  judul.textContent = 'Bantu Adik pulang dengan aman. Susun panah, lalu tekan JALAN!';
+  const panel = document.createElement('section');
+  panel.className = 'petualangan-panel';
+  const namaLevel = document.createElement('h3');
+  const papan = document.createElement('div');
+  papan.className = 'petualangan-papan';
+  const urutanJudul = document.createElement('h3');
+  urutanJudul.textContent = 'Urutan panah';
+  const urutan = document.createElement('div');
+  urutan.className = 'petualangan-urutan';
+  const kontrol = document.createElement('div');
+  kontrol.className = 'petualangan-kontrol';
+  const status = document.createElement('p');
+  status.className = 'petualangan-status';
+  const aksi = document.createElement('div');
+  aksi.className = 'petualangan-aksi';
+  const jalan = document.createElement('button');
+  jalan.type = 'button'; jalan.className = 'petualangan-jalan'; jalan.textContent = '▶ JALAN!';
+  const ulang = document.createElement('button');
+  ulang.type = 'button'; ulang.className = 'petualangan-ulang'; ulang.textContent = '↻ ULANGI';
+  panel.append(namaLevel, papan, urutanJudul, urutan, kontrol, aksi, status);
+  aksi.append(jalan, ulang);
+  elGameArea.append(judul, panel);
+
+  function perbarui() {
+    namaLevel.textContent = `Level ${tahap + 1}: ${level[tahap].nama}`;
+    urutan.replaceChildren();
+    if (!antrean.length) urutan.textContent = 'Belum ada panah';
+    antrean.forEach((arah, index) => {
+      const chip = document.createElement('span');
+      chip.className = 'petualangan-chip';
+      chip.textContent = arah.simbol;
+      chip.setAttribute('aria-label', `Langkah ${index + 1}: ${arah.nama}`);
+      urutan.appendChild(chip);
+    });
+    status.textContent = `Langkah tersusun: ${antrean.length}`;
+    gambarPapan();
+  }
+
+  const arahArah = [
+    { nama: 'atas', simbol: '⬆️', dx: 0, dy: -1 },
+    { nama: 'kiri', simbol: '⬅️', dx: -1, dy: 0 },
+    { nama: 'bawah', simbol: '⬇️', dx: 0, dy: 1 },
+    { nama: 'kanan', simbol: '➡️', dx: 1, dy: 0 }
+  ];
+  arahArah.forEach(arah => {
+    const tombol = document.createElement('button');
+    tombol.type = 'button'; tombol.className = 'petualangan-arah';
+    tombol.textContent = arah.simbol; tombol.setAttribute('aria-label', `Tambah langkah ${arah.nama}`);
+    tombol.addEventListener('click', () => {
+      if (sedangJalan) return;
+      if (antrean.length >= 12) { status.textContent = 'Maksimal 12 panah. Tekan ULANGI untuk mulai lagi.'; return; }
+      antrean.push(arah); perbarui();
+    });
+    kontrol.appendChild(tombol);
+  });
+
+  ulang.addEventListener('click', () => {
+    if (sedangJalan) return;
+    posisi = level[tahap].start; antrean = [];
+    perbarui(); status.textContent = 'Urutan dihapus. Susun panah lagi.';
+  });
+
+  function selesaiLevel() {
+    sedangJalan = false;
+    if (tahap < level.length - 1) {
+      status.textContent = `Berhasil! Adik sampai di ${level[tahap].tujuanNama}. Siap lanjut ke level berikutnya?`;
+      bicara(`Berhasil! Adik sampai di ${level[tahap].tujuanNama}.`);
+      const lanjut = document.createElement('button');
+      lanjut.type = 'button'; lanjut.className = 'petualangan-lanjut'; lanjut.textContent = 'Lanjut level berikutnya →';
+      aksi.appendChild(lanjut);
+      lanjut.addEventListener('click', () => {
+        tahap++; posisi = level[tahap].start; antrean = [];
+        aksi.removeChild(lanjut); status.textContent = 'Susun panah menuju sekolah!'; perbarui();
+      }, { once: true });
+    } else {
+      status.textContent = 'Berhasil! Semua tujuan tercapai dengan aman! Kamu mendapat bintang!';
+      bicara('Berhasil! Semua tujuan tercapai dengan aman. Kamu mendapat bintang!');
+      klaimBintang();
+    }
+  }
+
+  function jalankan(index) {
+    if (index >= antrean.length) {
+      sedangJalan = false;
+      status.textContent = 'Belum sampai tujuan. Tambah atau ubah panah, lalu coba lagi.';
+      jalan.disabled = false;
+      return;
+    }
+    const arah = antrean[index];
+    status.textContent = `Adik berjalan ${arah.nama}...`;
+    const x = posisi % 4 + arah.dx;
+    const y = Math.floor(posisi / 4) + arah.dy;
+    if (x < 0 || x > 3 || y < 0 || y > 3) {
+      posisi = level[tahap].start; sedangJalan = false; jalan.disabled = false;
+      perbarui();
+      status.textContent = 'Mentok pinggir! Adik kembali ke posisi awal. Coba susun ulang panah.';
+      bicara('Mentok pinggir! Adik kembali ke awal.'); return;
+    }
+    posisi = y * 4 + x;
+    gambarPapan();
+    bunyiLangkah();
+    if (level[tahap].bahaya.includes(posisi)) {
+      panel.classList.add('petualangan-goyang');
+      setTimeout(() => panel.classList.remove('petualangan-goyang'), 450);
+      posisi = level[tahap].start; sedangJalan = false; jalan.disabled = false;
+      perbarui();
+      status.textContent = 'Aduh, ada hewan buas! Adik kembali ke awal. Coba jalur lain.';
+      bicara('Aduh, ada hewan buas! Adik kembali ke awal.'); return;
+    }
+    if (posisi === level[tahap].tujuan) {
+      jalan.disabled = false;
+      selesaiLevel(); return;
+    }
+    setTimeout(() => jalankan(index + 1), 380);
+  }
+
+  jalan.addEventListener('click', () => {
+    if (sedangJalan || antrean.length === 0) {
+      if (!antrean.length) status.textContent = 'Pilih panah dulu sebelum menekan JALAN!';
+      return;
+    }
+    sedangJalan = true; jalan.disabled = true;
+    jalankan(0);
+  });
+  perbarui();
+  elPreview.textContent = 'Pilih panah untuk menyusun rute. Hindari hewan buas dan capai tujuan!';
+}
+
+function renderHewanBerbahaya() {
+  const hewan = [
+    { nama: 'Ular', gambar: 'ulat.png', bahaya: 'Bisa menggigit atau menyuntikkan bisa.' },
+    { nama: 'Buaya', gambar: 'buaya.png', bahaya: 'Gigitannya sangat kuat.' },
+    { nama: 'Singa', gambar: 'singa.png', bahaya: 'Hewan liar bertaring dan bercakar.' },
+    { nama: 'Lebah', gambar: 'lebah.png', bahaya: 'Dapat menyengat untuk melindungi diri.' },
+    { nama: 'Kalajengking', gambar: 'kalajengking.png', bahaya: 'Ekornya dapat menyengat.' },
+    { nama: 'Ubur-ubur', gambar: 'uburubur.png', bahaya: 'Beberapa jenis memiliki tentakel yang menyengat.' }
+  ];
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten';
+  elPreview.textContent = 'Lihat dan dengarkan. Hewan liar atau hewan yang tidak dikenal jangan disentuh. Beri tahu orang dewasa.';
+
+  const peringatan = document.createElement('aside');
+  peringatan.className = 'transportasi-peringatan';
+  peringatan.setAttribute('role', 'note');
+  peringatan.textContent = 'Aturan aman: jangan mendekat atau menyentuh hewan yang tidak dikenal. Menjauh perlahan dan panggil orang dewasa.';
+
+  hewan.forEach(item => {
+    const kartu = document.createElement('button');
+    kartu.type = 'button';
+    kartu.className = 'card hewan-berbahaya-kartu';
+    kartu.setAttribute('aria-label', `${item.nama}. ${item.bahaya}`);
+    kartu.innerHTML = `<img src="gambar/${item.gambar}" alt="${item.nama}" loading="lazy"><span class="label">${item.nama}</span>`;
+    kartu.querySelector('img').addEventListener('error', () => {
+      kartu.querySelector('img').alt = `Gambar ${item.nama} tidak dapat dimuat`;
+    });
+    kartu.addEventListener('click', () => {
+      elPreview.textContent = `${item.nama}: ${item.bahaya} Jangan didekati atau disentuh. Beri tahu orang dewasa.`;
+      bicara(`${item.nama}. ${item.bahaya} Jangan didekati atau disentuh. Beri tahu orang dewasa.`);
+    });
+    elGameArea.appendChild(kartu);
+  });
+  elGameArea.appendChild(peringatan);
+}
+
+function renderTransportasi() {
+  elGameArea.innerHTML = '';
+  elGameArea.className = 'grid-konten';
+  const kendaraan = [
+    { nama: 'Mobil', gambar: 'mobil.jpg', tempat: 'jalan darat', warna: '#ff9f43' },
+    { nama: 'Motor', gambar: 'motor.jpg', tempat: 'jalan darat', warna: '#1e90ff' },
+    { nama: 'Kereta', gambar: 'keretaapi.jpg', tempat: 'rel', warna: '#9b59b6' },
+    { nama: 'Kapal', gambar: 'kapal.jpg', tempat: 'air', warna: '#16a085' },
+    { nama: 'Pesawat', gambar: 'pesawat.jpg', tempat: 'udara', warna: '#ff6b81' },
+    { nama: 'Sepeda', gambar: 'sepada.jpg', tempat: 'jalan darat', warna: '#2ed573' }
+  ];
+  elPreview.textContent = 'Yuk kenali kendaraan! Ketuk kartu untuk tahu tempat kendaraan itu berjalan.';
+  kendaraan.forEach(item => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card transportasi-card';
+    card.setAttribute('aria-label', `${item.nama}, berjalan di ${item.tempat}`);
+    card.style.borderColor = item.warna;
+    card.innerHTML = `<span class="transportasi-nama">${item.nama}</span><img src="gambar/${item.gambar}" alt="${item.nama}" loading="lazy"><span class="label">Ketuk untuk tahu!</span>`;
+    card.onclick = () => {
+      elPreview.innerHTML = `<img src="gambar/${item.gambar}" alt="${item.nama}" style="width:96px;height:96px;object-fit:contain;vertical-align:middle"> <b>${item.nama}</b> berjalan di ${item.tempat}.`;
+      bicara(`${item.nama} berjalan di ${item.tempat}.`);
+    };
+    elGameArea.appendChild(card);
+  });
+  const aman = document.createElement('aside');
+  aman.className = 'transportasi-peringatan';
+  aman.setAttribute('role', 'note');
+  aman.textContent = 'Ingat ya: pakai helm saat naik sepeda, dan menyeberang jalan bersama orang dewasa!';
+  elGameArea.appendChild(aman);
 }
 
 function renderPuzzleHari() {
