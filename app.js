@@ -1785,13 +1785,13 @@ function renderKuisAkhir() {
     { hari: 2, tanya: 'Angka setelah 6 adalah?', opsi: ['5', '7', '9'], benar: '7' },
     { hari: 3, tanya: 'Warna daun yang sehat biasanya?', opsi: ['Hijau', 'Ungu', 'Biru'], benar: 'Hijau' },
     { hari: 4, tanya: 'Hewan yang berbunyi meong adalah?', opsi: ['Kucing', 'Sapi', 'Bebek'], benar: 'Kucing' },
-    { hari: 5, tanya: 'Di permainan memori, apa yang perlu dicari?', opsi: ['Dua gambar yang sama', 'Gambar paling besar', 'Warna paling gelap'], benar: 'Dua gambar yang sama' },
+    { hari: 5, tanya: 'Hewan yang berbunyi kukuruyuk adalah?', opsi: ['Ayam', 'Kucing', 'Sapi'], benar: 'Ayam' },
     { hari: 6, tanya: 'Warna langit cerah biasanya?', opsi: ['Biru', 'Merah', 'Cokelat'], benar: 'Biru' },
     { hari: 7, tanya: 'Buah berkulit kuning dan bentuknya panjang?', opsi: ['Pisang', 'Anggur', 'Ceri'], benar: 'Pisang' },
     { hari: 8, tanya: 'Ada 3 apel lalu ditambah 2. Jumlahnya?', opsi: ['4', '5', '6'], benar: '5' },
     { hari: 9, tanya: 'Bagian tubuh untuk melihat?', opsi: ['Mata', 'Telinga', 'Kaki'], benar: 'Mata' },
     { hari: 10, tanya: 'Kita mencium bau menggunakan?', opsi: ['Hidung', 'Tangan', 'Lutut'], benar: 'Hidung' },
-    { hari: 11, tanya: 'Agar menang permainan memori campur, kita perlu?', opsi: ['Mengingat letak gambar', 'Menutup mata terus', 'Mengacak semua jawaban'], benar: 'Mengingat letak gambar' },
+    { hari: 11, tanya: 'Anggota tubuh untuk mendengar suara adalah?', opsi: ['Telinga', 'Mata', 'Hidung'], benar: 'Telinga' },
     { hari: 12, tanya: 'Ada 4 buah di keranjang, lalu masuk 1 lagi. Jadi berapa?', opsi: ['5', '3', '6'], benar: '5' },
     { hari: 13, tanya: 'Siapa yang membantu anak belajar di sekolah?', opsi: ['Guru', 'Pilot', 'Nelayan'], benar: 'Guru' },
     { hari: 14, tanya: 'Apa yang sebaiknya dilakukan saat ada petir?', opsi: ['Masuk ke bangunan bersama orang dewasa', 'Berdiri di tempat terbuka', 'Berlindung di bawah pohon'], benar: 'Masuk ke bangunan bersama orang dewasa' },
@@ -1802,16 +1802,21 @@ function renderKuisAkhir() {
     { hari: 19, tanya: 'Bulan pertama dalam setahun?', opsi: ['Januari', 'Maret', 'Desember'], benar: 'Januari' },
     { hari: 20, tanya: 'Alat musik yang dimainkan dengan dipetik?', opsi: ['Gitar', 'Drum', 'Seruling'], benar: 'Gitar' },
     { hari: 21, tanya: 'Adik dalam keluarga adalah saudara yang?', opsi: ['Lebih muda', 'Lebih tua', 'Tidak punya keluarga'], benar: 'Lebih muda' },
-    { hari: 22, tanya: 'Susunan nama hari yang benar setelah Senin?', opsi: ['Selasa', 'Minggu', 'Sabtu'], benar: 'Selasa' },
+    { hari: 22, tanya: 'Kata Sapi dimulai dengan huruf apa?', opsi: ['S', 'T', 'P'], benar: 'S' },
     { hari: 23, tanya: 'Kendaraan yang berjalan di rel?', opsi: ['Kereta api', 'Kapal', 'Sepeda'], benar: 'Kereta api' },
-    { hari: 24, tanya: 'Saat menebak siluet, apa yang perlu diperhatikan?', opsi: ['Bentuk bayangan', 'Bunyi musik', 'Rasa makanan'], benar: 'Bentuk bayangan' },
-    { hari: 25, tanya: 'Puzzle 4 bagian selesai jika?', opsi: ['Semua bagian tersusun menjadi gambar', 'Satu bagian disembunyikan', 'Bagian-bagiannya dibuang'], benar: 'Semua bagian tersusun menjadi gambar' },
+    { hari: 24, tanya: 'Nenek dalam keluarga adalah ibu dari siapa?', opsi: ['Ayah atau Ibu', 'Adik', 'Teman'], benar: 'Ayah atau Ibu' },
+    { hari: 25, tanya: 'Kendaraan yang membawa anak-anak ke sekolah?', opsi: ['Bus sekolah', 'Kapal', 'Sepeda'], benar: 'Bus sekolah' },
     { hari: 26, tanya: 'Apa yang dilakukan jika melihat hewan berbahaya?', opsi: ['Menjauh dan memberi tahu orang dewasa', 'Mendekati dan menyentuhnya', 'Mengganggunya'], benar: 'Menjauh dan memberi tahu orang dewasa' },
     { hari: 27, tanya: 'Jika tersesat, siapa yang aman dimintai bantuan?', opsi: ['Orang dewasa tepercaya', 'Orang asing yang mengajak pergi', 'Tidak seorang pun'], benar: 'Orang dewasa tepercaya' },
     { hari: 28, tanya: 'Planet tempat kita tinggal?', opsi: ['Bumi', 'Mars', 'Saturnus'], benar: 'Bumi' },
-    { hari: 29, tanya: 'Di labirin, bagaimana menemukan bintang?', opsi: ['Ikuti jalur yang terbuka', 'Menabrak semua dinding', 'Berjalan keluar dari layar'], benar: 'Ikuti jalur yang terbuka' }
+    { hari: 29, tanya: 'Matahari terlihat di langit pada waktu apa?', opsi: ['Siang hari', 'Tengah malam', 'Saat tidur'], benar: 'Siang hari' }
   ];
-  const gambarSoal = ['🔤', '🔢', '🌿', '🐱', '🧠', '🔵', '🍌', '🍎', '👀', '👃', '🧠🔍', '🧺🍎', '👩‍🏫', '⛈️', '☂️', '🔴🔵', '🥛🥛🥛', '📅', '🗓️', '🎸', '👨‍👩‍👧‍👦', '📆', '🚂', '👤', '🧩', '⚠️🐊', '🏡', '🌍', '⭐'];
+  const gambarSoal = ['🔤', '🔢', '🌿', '🐱', '🐓', '🔵', '🍌', '🍎', '👀', '👃', '👂', '🧺🍎', '👩‍🏫', '⛈️', '☂️', '🔴🔵', '🥛　🥛🥛　🥛🥛🥛', '📅', '🗓️', '🎸', '👨‍👩‍👧‍👦', '🔤', '🚂', '👵', '🚌', '⚠️🐊', '🏡', '🌍', '☀️'];
+  const posisiJawaban = Array.from({ length: soal.length }, (_, i) => i % 3);
+  for (let i = posisiJawaban.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [posisiJawaban[i], posisiJawaban[j]] = [posisiJawaban[j], posisiJawaban[i]];
+  }
   let nomor = 0;
   let nilai = 0;
   let terkunci = false;
@@ -1819,9 +1824,13 @@ function renderKuisAkhir() {
   function tampilkan() {
     terkunci = false;
     const s = soal[nomor];
+    const posisiBenar = posisiJawaban[nomor];
+    const salah = s.opsi.filter(pilihan => pilihan !== s.benar);
+    s.opsi = salah.slice();
+    s.opsi.splice(posisiBenar, 0, s.benar);
     elPreview.textContent = `Materi Hari ${s.hari} | Soal ${nomor + 1} dari ${soal.length} | Jawaban benar: ${nilai}`;
     elGameArea.className = 'kuis-akhir';
-    elGameArea.innerHTML = `<div class="kuis-kepala"><span class="kuis-label">Materi Hari ${s.hari}</span><span class="kuis-nomor">${nomor + 1} / ${soal.length}</span></div><div class="kuis-progres" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="0" aria-valuemax="${soal.length}" aria-valuenow="${nomor + 1}"><span style="width:${((nomor + 1) / soal.length) * 100}%"></span></div><div class="kuis-gambar" role="img" aria-label="Gambar petunjuk soal: ${s.tanya}">${gambarSoal[nomor]}</div><div class="kuis-tanya-bar"><h3 class="kuis-pertanyaan">${s.tanya}</h3><button type="button" class="kuis-dengar" aria-label="Dengarkan ulang soal">🔊 Dengarkan lagi</button></div><div class="kuis-opsi">${s.opsi.map((o, i) => `<button type="button" class="kuis-pilihan" data-jawaban="${i}"><span class="kuis-huruf">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join('')}</div><p class="kuis-umpan" aria-live="polite">Pilih jawabanmu.</p>`;
+    elGameArea.innerHTML = `<div class="kuis-kepala"><span class="kuis-label">Materi Hari ${s.hari}</span><span class="kuis-nomor">${nomor + 1} / ${soal.length}</span></div><div class="kuis-progres" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="0" aria-valuemax="${soal.length}" aria-valuenow="${nomor + 1}"><span style="width:${((nomor + 1) / soal.length) * 100}%"></span></div><div class="kuis-gambar ${s.hari === 17 ? 'kuis-gambar-urutan' : ''}" role="img" aria-label="${s.hari === 17 ? 'Tiga kotak terpisah berisi satu, dua, dan tiga gelas' : `Gambar petunjuk soal: ${s.tanya}`} ">${s.hari === 17 ? '<span class="kuis-gelas-kotak"><span>🥛</span><small>1 gelas</small></span><span class="kuis-gelas-kotak"><span>🥛🥛</span><small>2 gelas</small></span><span class="kuis-gelas-kotak"><span>🥛🥛🥛</span><small>3 gelas</small></span>' : gambarSoal[nomor]}</div><div class="kuis-tanya-bar"><h3 class="kuis-pertanyaan">${s.tanya}</h3><button type="button" class="kuis-dengar" aria-label="Dengarkan ulang soal">🔊 Dengarkan lagi</button></div><div class="kuis-opsi">${s.opsi.map((o, i) => `<button type="button" class="kuis-pilihan" data-jawaban="${i}"><span class="kuis-huruf">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join('')}</div><p class="kuis-umpan" aria-live="polite">Pilih jawabanmu.</p>`;
     bicara(`${s.tanya} Pilih jawabannya. ${s.opsi.map((o, i) => `Pilihan ${String.fromCharCode(65 + i)}, ${o}.`).join(' ')}`, () => {
       elPreview.textContent = `Materi Hari ${s.hari} | Silakan pilih jawabanmu.`;
     });
