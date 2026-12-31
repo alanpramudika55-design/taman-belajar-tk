@@ -27,28 +27,26 @@ function bicara(teks, setelahSelesai) {
     audioAktif.currentTime = 0;
     audioAktif.onerror = null;
   }
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q=${encodeURIComponent(teks)}`);
-  audioAktif = audio;
-  let fallbackStarted = false;
-  audio.onended = () => { if (setelahSelesai) setTimeout(setelahSelesai, 400); };
-  audio.onerror = () => {
-    if (fallbackStarted) return;
-    fallbackStarted = true;
-    audio.onerror = null;
-    if (!('speechSynthesis' in window)) {
-      if (setelahSelesai) setTimeout(setelahSelesai, 800);
-      return;
-    }
-    const ucapan = new SpeechSynthesisUtterance(teks);
-    ucapan.lang = 'id-ID';
-    ucapan.rate = 0.88;
-    ucapan.pitch = 1.08;
-    ucapan.onend = () => { if (setelahSelesai) setTimeout(setelahSelesai, 400); };
-    ucapan.onerror = ucapan.onend;
-    window.speechSynthesis.speak(ucapan);
+  if (!('speechSynthesis' in window)) {
+    if (setelahSelesai) setTimeout(setelahSelesai, 800);
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const ucapan = new SpeechSynthesisUtterance(teks);
+  const pilihSuara = () => {
+    const suara = window.speechSynthesis.getVoices();
+    ucapan.voice = suara.find(v => /^id(?:-|_)/i.test(v.lang) && /female|perempuan|wanita|google.*indonesia/i.test(v.name))
+      || suara.find(v => /^id(?:-|_)/i.test(v.lang))
+      || null;
   };
-  audio.play().catch(() => audio.onerror());
+  pilihSuara();
+  ucapan.lang = 'id-ID';
+  ucapan.rate = 0.82;
+  ucapan.pitch = 1.2;
+  ucapan.onend = () => { if (setelahSelesai) setTimeout(setelahSelesai, 400); };
+  ucapan.onerror = () => { if (setelahSelesai) setTimeout(setelahSelesai, 400); };
+  window.speechSynthesis.speak(ucapan);
 }
 
 let audioAktif = null;
@@ -171,9 +169,9 @@ const daftar30Hari = [
   { hari: 25, id: 'puzzle_empat', judul: 'Puzzle 4 Bagian', emoji: '🧩', warna: '#ff6b81', status: 'aktif' },
   { hari: 26, id: 'hewan_berbahaya', judul: 'Waspada Hewan Berbahaya', emoji: '⚠️', warna: '#e74c3c', status: 'aktif' },
   { hari: 27, id: 'petualangan_adik', judul: 'Pulang Aman!', emoji: '🏡', warna: '#1e90ff', status: 'aktif' },
-  { hari: 28, id: 'planet', judul: 'Luar Angkasa', emoji: '🚀', warna: '#5352ed', status: 'segera' },
-  { hari: 29, id: 'tambah', judul: 'Tambah Sederhana', emoji: '➕', warna: '#ffa502', status: 'segera' },
-  { hari: 30, id: 'kuis_akhir', judul: 'Kuis Taman TK', emoji: '🏆', warna: '#ff4757', status: 'segera' }
+  { hari: 28, id: 'planet', judul: 'Petualangan ke Luar Angkasa', emoji: '🚀', warna: '#5352ed', status: 'aktif' },
+  { hari: 29, id: 'maze_bintang', judul: 'Labirin Cari Bintang', emoji: '🧩', warna: '#ffa502', status: 'aktif' },
+  { hari: 30, id: 'kuis_akhir', judul: 'Kuis Semua Materi', emoji: '🏆', warna: '#ff4757', status: 'aktif' }
 ];
 
 // ==========================================
@@ -261,6 +259,9 @@ function bukaMateri(item) {
   else if (item.id === 'puzzle_empat') renderPuzzleEmpat();
   else if (item.id === 'hewan_berbahaya') renderHewanBerbahaya();
   else if (item.id === 'petualangan_adik') renderPetualanganAdik();
+  else if (item.id === 'planet') renderPlanet();
+  else if (item.id === 'maze_bintang') renderMazeBintang();
+  else if (item.id === 'kuis_akhir') renderKuisAkhir();
 }
 
 function renderHuruf() {
@@ -1306,11 +1307,18 @@ function renderTebakSiluet() {
     const judul = document.createElement('p');
     judul.className = 'profesi-petunjuk';
     judul.textContent = `Tebak siluet: ${ronde} dari ${jumlahRonde}`;
-    const bayangan = document.createElement('img');
-    bayangan.src = `gambar/${jawaban.file}`;
-    bayangan.alt = 'Siluet hitam, gambar apakah ini?';
-    bayangan.style.cssText = 'display:block;width:min(100%,300px);height:250px;object-fit:contain;margin:0 auto 18px;filter:brightness(0)';
-    bayangan.onerror = () => { bayangan.alt = 'Gambar siluet tidak dapat dimuat'; };
+    const bayangan = document.createElement(jawaban.file ? 'img' : 'div');
+    bayangan.className = 'siluet-prompt';
+    bayangan.setAttribute('aria-label', 'Siluet hitam, gambar apakah ini?');
+    bayangan.style.cssText = 'display:grid;place-items:center;width:min(100%,300px);height:250px;object-fit:contain;margin:0 auto 18px;filter:brightness(0);font-size:9rem';
+    if (jawaban.file) {
+      bayangan.src = `gambar/${jawaban.file}`;
+      bayangan.alt = 'Siluet hitam, gambar apakah ini?';
+      bayangan.onerror = () => { bayangan.alt = 'Gambar siluet tidak dapat dimuat'; };
+    } else {
+      bayangan.textContent = jawaban.emoji;
+      bayangan.setAttribute('role', 'img');
+    }
     judul.style.gridColumn = '1 / -1';
     bayangan.style.gridColumn = '1 / -1';
     const opsiWrap = document.createElement('div');
@@ -1323,14 +1331,17 @@ function renderTebakSiluet() {
       tombol.type = 'button';
       tombol.className = 'card';
       tombol.style.cssText = 'min-height:220px;padding:18px;font-size:1.25rem;font-weight:700';
-      tombol.innerHTML = `<img src="gambar/${item.file}" alt="${item.nama}" loading="lazy" style="display:block;width:100%;height:165px;object-fit:contain;margin:0 auto 10px"><span>${item.nama}</span>`;
+      tombol.innerHTML = item.file
+        ? `<img src="gambar/${item.file}" alt="${item.nama}" loading="lazy" style="display:block;width:100%;height:165px;object-fit:contain;margin:0 auto 10px"><span>${item.nama}</span>`
+        : `<span aria-hidden="true" style="display:block;height:165px;font-size:7rem;line-height:165px">${item.emoji}</span><span>${item.nama}</span>`;
       tombol.addEventListener('click', () => {
         if (item === jawaban) {
           tombol.disabled = true;
           tombol.classList.add('siluet-benar');
           bayangan.style.transition = 'filter 1.2s ease';
           bayangan.style.filter = 'brightness(1)';
-          bayangan.alt = `Gambar ${jawaban.nama}`;
+          if (jawaban.file) bayangan.alt = `Gambar ${jawaban.nama}`;
+          else bayangan.setAttribute('aria-label', `Gambar ${jawaban.nama}`);
           elPreview.textContent = `Benar! Ini ${jawaban.nama}. 🎉`;
           bicara(`Benar! Ini ${jawaban.nama}.`, () => setTimeout(mulaiRonde, 1000));
         } else {
@@ -1703,6 +1714,299 @@ function renderPetualanganAdik() {
   elPreview.textContent = 'Pilih panah untuk menyusun rute. Hindari hewan buas dan capai tujuan!';
 }
 
+function renderPlanet() {
+  const objek = [
+    { nama: 'Roket & Astronot', emoji: '🚀', kelas: 'roket', gambar: 'roket.svg', julukan: 'Kendaraan penjelajah', cerita: 'Roket terbang membawa astronot menjelajahi luar angkasa. Wuuush!' },
+    { nama: 'Matahari', emoji: '☀️', kelas: 'matahari', gambar: 'matahari.png', julukan: 'Bola api hangat', cerita: 'Matahari adalah bintang yang membuat Bumi terang dan hangat pada siang hari.' },
+    { nama: 'Bulan', emoji: '🌙', kelas: 'bulan', gambar: 'bulan.png', julukan: 'Teman malam kita', cerita: 'Bulan tampak menemani kita pada malam hari dan memantulkan cahaya Matahari.' },
+    { nama: 'Bintang', emoji: '⭐', kelas: 'bintang', gambar: 'bintang.png', julukan: 'Kelap-kelip di langit', cerita: 'Bintang adalah benda langit yang bersinar jauh di angkasa.' },
+    { nama: 'Bumi', emoji: '🌍', kelas: 'bumi', gambar: 'bumi.png', julukan: 'Rumah kita semua', cerita: 'Bumi punya lautan dan daratan. Di sinilah kita tinggal bersama keluarga.' },
+    { nama: 'Mars', emoji: '🔴', kelas: 'mars', gambar: 'mars.png', julukan: 'Planet Merah', cerita: 'Mars tampak kemerahan. Kita mengenalnya sebagai Planet Merah.' },
+    { nama: 'Jupiter', emoji: '🪐', kelas: 'jupiter', gambar: 'jupiter.png', julukan: 'Planet raksasa', cerita: 'Jupiter adalah planet terbesar di tata surya kita.' },
+    { nama: 'Saturnus', emoji: '🪐', kelas: 'saturnus', gambar: 'saturnus.png', julukan: 'Planet bercincin', cerita: 'Saturnus terkenal dengan cincin besar yang mengelilinginya.' }
+  ];
+  let sudahDikenal = new Set();
+  let sudahSelesai = false;
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten planet-game';
+  elPreview.textContent = 'Tiga, dua, satu, meluncur! Ketuk kartu untuk mengenal benda langit dan planet.';
+  bicara('Tiga, dua, satu, meluncur! Yuk kenali luar angkasa!');
+
+  const pembuka = document.createElement('section');
+  pembuka.className = 'planet-pembuka';
+  pembuka.innerHTML = '<span aria-hidden="true">🚀</span><div><strong>Halo, Astronot Cilik!</strong><br>Jelajahi benda langit dan planet. Ketuk kartu untuk mendengar ceritanya.</div>';
+  elGameArea.appendChild(pembuka);
+
+  const progres = document.createElement('p');
+  progres.className = 'planet-progres';
+  progres.setAttribute('aria-live', 'polite');
+  const kartuArea = document.createElement('div');
+  kartuArea.className = 'planet-kartu-area';
+  elGameArea.append(kartuArea, progres);
+
+  objek.forEach(item => {
+    const kartu = document.createElement('button');
+    kartu.type = 'button';
+    kartu.className = 'card planet-kartu';
+    kartu.setAttribute('aria-label', `Pelajari ${item.nama}. ${item.julukan}.`);
+    kartu.innerHTML = item.gambar
+      ? `<img class="planet-gambar planet-gambar-asli planet-${item.kelas}" src="gambar/${item.gambar}" alt="Ilustrasi ${item.nama}"><span class="label">${item.nama}</span><span class="planet-julukan">${item.julukan}</span>`
+      : `<span class="planet-gambar planet-${item.kelas}" aria-hidden="true">${item.emoji}</span><span class="label">${item.nama}</span><span class="planet-julukan">${item.julukan}</span>`;
+    if (item.kelas === 'roket') {
+      const gambarRoket = kartu.querySelector('img');
+      gambarRoket.addEventListener('error', () => {
+        gambarRoket.replaceWith(Object.assign(document.createElement('span'), {
+          className: 'planet-gambar planet-roket', textContent: item.emoji, ariaHidden: 'true'
+        }));
+      }, { once: true });
+    }
+    kartu.addEventListener('click', () => {
+      kartu.classList.add('planet-dikenal');
+      sudahDikenal.add(item.nama);
+      progres.textContent = `Sudah dikenali ${sudahDikenal.size} dari ${objek.length} benda langit dan planet.`;
+      const pesan = `${item.nama}. ${item.julukan}. ${item.cerita}`;
+      elPreview.textContent = pesan;
+      bicara(pesan);
+      if (sudahDikenal.size === objek.length && !sudahSelesai) {
+        sudahSelesai = true;
+        progres.textContent = 'Hebat! Semua benda langit dan planet sudah kamu kenal!';
+        bicara('Hebat! Semua benda langit dan planet sudah kamu kenal!', klaimBintang);
+      }
+    });
+    kartuArea.appendChild(kartu);
+  });
+  progres.textContent = `Sudah dikenali 0 dari ${objek.length} benda langit dan planet.`;
+}
+
+function renderKuisAkhir() {
+  window.kuisAkhirSelesai = false;
+  const soal = [
+    { hari: 1, tanya: 'Huruf apa yang mengawali kata Apel?', opsi: ['A', 'B', 'C'], benar: 'A' },
+    { hari: 2, tanya: 'Angka setelah 6 adalah?', opsi: ['5', '7', '9'], benar: '7' },
+    { hari: 3, tanya: 'Warna daun yang sehat biasanya?', opsi: ['Hijau', 'Ungu', 'Biru'], benar: 'Hijau' },
+    { hari: 4, tanya: 'Hewan yang berbunyi meong adalah?', opsi: ['Kucing', 'Sapi', 'Bebek'], benar: 'Kucing' },
+    { hari: 5, tanya: 'Di permainan memori, apa yang perlu dicari?', opsi: ['Dua gambar yang sama', 'Gambar paling besar', 'Warna paling gelap'], benar: 'Dua gambar yang sama' },
+    { hari: 6, tanya: 'Warna langit cerah biasanya?', opsi: ['Biru', 'Merah', 'Cokelat'], benar: 'Biru' },
+    { hari: 7, tanya: 'Buah berkulit kuning dan bentuknya panjang?', opsi: ['Pisang', 'Anggur', 'Ceri'], benar: 'Pisang' },
+    { hari: 8, tanya: 'Ada 3 apel lalu ditambah 2. Jumlahnya?', opsi: ['4', '5', '6'], benar: '5' },
+    { hari: 9, tanya: 'Bagian tubuh untuk melihat?', opsi: ['Mata', 'Telinga', 'Kaki'], benar: 'Mata' },
+    { hari: 10, tanya: 'Kita mencium bau menggunakan?', opsi: ['Hidung', 'Tangan', 'Lutut'], benar: 'Hidung' },
+    { hari: 11, tanya: 'Agar menang permainan memori campur, kita perlu?', opsi: ['Mengingat letak gambar', 'Menutup mata terus', 'Mengacak semua jawaban'], benar: 'Mengingat letak gambar' },
+    { hari: 12, tanya: 'Ada 4 buah di keranjang, lalu masuk 1 lagi. Jadi berapa?', opsi: ['5', '3', '6'], benar: '5' },
+    { hari: 13, tanya: 'Siapa yang membantu anak belajar di sekolah?', opsi: ['Guru', 'Pilot', 'Nelayan'], benar: 'Guru' },
+    { hari: 14, tanya: 'Apa yang sebaiknya dilakukan saat ada petir?', opsi: ['Masuk ke bangunan bersama orang dewasa', 'Berdiri di tempat terbuka', 'Berlindung di bawah pohon'], benar: 'Masuk ke bangunan bersama orang dewasa' },
+    { hari: 15, tanya: 'Perlengkapan yang cocok saat hujan?', opsi: ['Payung', 'Kipas', 'Kacamata renang'], benar: 'Payung' },
+    { hari: 16, tanya: 'Pola merah, biru, merah, biru. Setelahnya?', opsi: ['Merah', 'Hijau', 'Kuning'], benar: 'Merah' },
+    { hari: 17, tanya: 'Urutan banyak air dari sedikit ke banyak?', opsi: ['1 gelas, 2 gelas, 3 gelas', '3 gelas, 1 gelas, 2 gelas', '2 gelas, 3 gelas, 1 gelas'], benar: '1 gelas, 2 gelas, 3 gelas' },
+    { hari: 18, tanya: 'Hari setelah Senin adalah?', opsi: ['Selasa', 'Minggu', 'Jumat'], benar: 'Selasa' },
+    { hari: 19, tanya: 'Bulan pertama dalam setahun?', opsi: ['Januari', 'Maret', 'Desember'], benar: 'Januari' },
+    { hari: 20, tanya: 'Alat musik yang dimainkan dengan dipetik?', opsi: ['Gitar', 'Drum', 'Seruling'], benar: 'Gitar' },
+    { hari: 21, tanya: 'Adik dalam keluarga adalah saudara yang?', opsi: ['Lebih muda', 'Lebih tua', 'Tidak punya keluarga'], benar: 'Lebih muda' },
+    { hari: 22, tanya: 'Susunan nama hari yang benar setelah Senin?', opsi: ['Selasa', 'Minggu', 'Sabtu'], benar: 'Selasa' },
+    { hari: 23, tanya: 'Kendaraan yang berjalan di rel?', opsi: ['Kereta api', 'Kapal', 'Sepeda'], benar: 'Kereta api' },
+    { hari: 24, tanya: 'Saat menebak siluet, apa yang perlu diperhatikan?', opsi: ['Bentuk bayangan', 'Bunyi musik', 'Rasa makanan'], benar: 'Bentuk bayangan' },
+    { hari: 25, tanya: 'Puzzle 4 bagian selesai jika?', opsi: ['Semua bagian tersusun menjadi gambar', 'Satu bagian disembunyikan', 'Bagian-bagiannya dibuang'], benar: 'Semua bagian tersusun menjadi gambar' },
+    { hari: 26, tanya: 'Apa yang dilakukan jika melihat hewan berbahaya?', opsi: ['Menjauh dan memberi tahu orang dewasa', 'Mendekati dan menyentuhnya', 'Mengganggunya'], benar: 'Menjauh dan memberi tahu orang dewasa' },
+    { hari: 27, tanya: 'Jika tersesat, siapa yang aman dimintai bantuan?', opsi: ['Orang dewasa tepercaya', 'Orang asing yang mengajak pergi', 'Tidak seorang pun'], benar: 'Orang dewasa tepercaya' },
+    { hari: 28, tanya: 'Planet tempat kita tinggal?', opsi: ['Bumi', 'Mars', 'Saturnus'], benar: 'Bumi' },
+    { hari: 29, tanya: 'Di labirin, bagaimana menemukan bintang?', opsi: ['Ikuti jalur yang terbuka', 'Menabrak semua dinding', 'Berjalan keluar dari layar'], benar: 'Ikuti jalur yang terbuka' }
+  ];
+  const gambarSoal = ['🔤', '🔢', '🌿', '🐱', '🧠', '🔵', '🍌', '🍎', '👀', '👃', '🧠🔍', '🧺🍎', '👩‍🏫', '⛈️', '☂️', '🔴🔵', '🥛🥛🥛', '📅', '🗓️', '🎸', '👨‍👩‍👧‍👦', '📆', '🚂', '👤', '🧩', '⚠️🐊', '🏡', '🌍', '⭐'];
+  let nomor = 0;
+  let nilai = 0;
+  let terkunci = false;
+
+  function tampilkan() {
+    terkunci = false;
+    const s = soal[nomor];
+    elPreview.textContent = `Materi Hari ${s.hari} | Soal ${nomor + 1} dari ${soal.length} | Jawaban benar: ${nilai}`;
+    elGameArea.className = 'kuis-akhir';
+    elGameArea.innerHTML = `<div class="kuis-kepala"><span class="kuis-label">Materi Hari ${s.hari}</span><span class="kuis-nomor">${nomor + 1} / ${soal.length}</span></div><div class="kuis-progres" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="0" aria-valuemax="${soal.length}" aria-valuenow="${nomor + 1}"><span style="width:${((nomor + 1) / soal.length) * 100}%"></span></div><div class="kuis-gambar" role="img" aria-label="Gambar petunjuk soal: ${s.tanya}">${gambarSoal[nomor]}</div><div class="kuis-tanya-bar"><h3 class="kuis-pertanyaan">${s.tanya}</h3><button type="button" class="kuis-dengar" aria-label="Dengarkan ulang soal">🔊 Dengarkan lagi</button></div><div class="kuis-opsi">${s.opsi.map((o, i) => `<button type="button" class="kuis-pilihan" data-jawaban="${i}"><span class="kuis-huruf">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join('')}</div><p class="kuis-umpan" aria-live="polite">Pilih jawabanmu.</p>`;
+    bicara(`${s.tanya} Pilih jawabannya. ${s.opsi.map((o, i) => `Pilihan ${String.fromCharCode(65 + i)}, ${o}.`).join(' ')}`, () => {
+      elPreview.textContent = `Materi Hari ${s.hari} | Silakan pilih jawabanmu.`;
+    });
+    elGameArea.querySelector('.kuis-dengar').onclick = () => {
+      bicara(`${s.tanya} Pilih jawabannya. ${s.opsi.map((o, i) => `Pilihan ${String.fromCharCode(65 + i)}, ${o}.`).join(' ')}`);
+    };
+    elGameArea.querySelectorAll('.kuis-pilihan').forEach((btn, i) => {
+      btn.onclick = () => {
+        if (terkunci) return;
+        terkunci = true;
+        const benar = s.opsi[i] === s.benar;
+        if (benar) nilai++;
+        elGameArea.querySelector('.kuis-umpan').textContent = benar ? 'Betul! Hebat!' : `Belum tepat. Jawabannya ${s.benar}.`;
+        btn.classList.add(benar ? 'kuis-benar' : 'kuis-salah');
+        setTimeout(() => {
+          nomor++;
+          if (nomor < soal.length) tampilkan();
+          else {
+            window.kuisAkhirSelesai = true;
+            elPreview.textContent = `Kuis selesai! Kamu mendapat ${nilai} dari ${soal.length} jawaban benar.`;
+            elGameArea.innerHTML = `<h3 class="kuis-pertanyaan">${nilai >= 9 ? 'Hebat sekali!' : 'Bagus, kamu sudah mencoba!'}</h3><p>Materi kuis: huruf, angka, warna, hewan, buah, tubuh, cuaca, hari, musik, kendaraan, planet, dan keselamatan.</p>`;
+          }
+        }, 1100);
+      };
+    });
+  }
+  tampilkan();
+}
+
+function renderMazeBintang() {
+  const lebar = 7, tinggi = 7;
+  const level = [
+    { mulai: 42, tujuan: 6, nama: 'Jalur Bulan' },
+    { mulai: 48, tujuan: 4, nama: 'Jalur Bintang' },
+    { mulai: 42, tujuan: 32, nama: 'Jalur Planet' },
+    { mulai: 48, tujuan: 10, nama: 'Jalur Roket' },
+    { mulai: 21, tujuan: 46, nama: 'Jalur Pulang' }
+  ];
+  const jalur = [
+    [42, 35, 28, 21, 14, 7, 0, 1, 2, 3, 4, 5, 6],
+    [48, 41, 34, 27, 20, 13, 6, 5, 4],
+    [42, 43, 44, 37, 30, 23, 16, 9, 10, 11, 12, 19, 26, 33, 32],
+    [48, 41, 34, 27, 20, 13, 6, 5, 4, 11, 10],
+    [21, 22, 23, 24, 17, 10, 11, 12, 19, 26, 33, 40, 39, 38, 37, 36, 43, 44, 45, 46]
+  ];
+  // Cabang pendek buntu menambah tantangan; bagian jalur utama tetap bisa dilalui.
+  const cabangBuntu = [
+    [29, 30, 37, 44, 22, 23],
+    [35, 36, 37, 9, 16, 23],
+    [1, 2, 3, 4, 5, 6, 38, 39, 40, 41],
+    [35, 36, 37, 9, 16, 23, 12, 19],
+    [7, 8, 9, 14, 15, 16, 28, 29, 30]
+  ];
+  let tahap = 0;
+  let dinding = new Set();
+  function setDinding() {
+    const jalurPasti = new Set(jalur[tahap]);
+    const aman = new Set([...jalurPasti, ...cabangBuntu[tahap]]);
+    dinding = new Set(Array.from({ length: lebar * tinggi }, (_, i) => i)
+      .filter(i => !aman.has(i) && i !== level[tahap].mulai && i !== level[tahap].tujuan));
+  }
+  setDinding();
+  const arah = [
+    { nama: 'atas', simbol: '⬆️', dx: 0, dy: -1 },
+    { nama: 'kiri', simbol: '⬅️', dx: -1, dy: 0 },
+    { nama: 'bawah', simbol: '⬇️', dx: 0, dy: 1 },
+    { nama: 'kanan', simbol: '➡️', dx: 1, dy: 0 }
+  ];
+  let posisi = level[0].mulai, langkah = 0, selesai = false;
+  elGameArea.replaceChildren();
+  elGameArea.className = 'grid-konten maze-bintang-game';
+  elPreview.textContent = 'Bantu penjelajah melewati labirin dan ambil bintang. Gunakan tombol arah atau tombol panah di papan ketik.';
+
+  const judul = document.createElement('p');
+  judul.className = 'profesi-petunjuk';
+  judul.style.gridColumn = '1 / -1';
+  judul.textContent = '🧭 Ayo cari bintang di ujung labirin!';
+  const panel = document.createElement('section');
+  panel.className = 'maze-bintang-panel';
+  const papan = document.createElement('div');
+  papan.className = 'maze-bintang-papan';
+  papan.setAttribute('role', 'grid');
+  const kontrol = document.createElement('div');
+  kontrol.className = 'maze-bintang-kontrol';
+  const status = document.createElement('p');
+  status.className = 'maze-bintang-status';
+  status.setAttribute('aria-live', 'polite');
+  const ulang = document.createElement('button');
+  ulang.type = 'button'; ulang.className = 'petualangan-ulang'; ulang.textContent = '↻ Mulai Lagi';
+  const labelLevel = document.createElement('h3');
+  labelLevel.className = 'maze-bintang-level';
+  panel.append(labelLevel, papan, kontrol, ulang, status);
+  elGameArea.append(judul, panel);
+
+  function gambar() {
+    papan.replaceChildren();
+    const dataLevel = level[tahap];
+    panel.className = `maze-bintang-panel maze-tema-${tahap + 1}`;
+    labelLevel.textContent = `Level ${tahap + 1} dari ${level.length}: ${dataLevel.nama}`;
+    for (let i = 0; i < lebar * tinggi; i++) {
+      const sel = document.createElement('div');
+      sel.className = 'maze-bintang-sel';
+      sel.setAttribute('role', 'gridcell');
+      if (dinding.has(i)) {
+        const rintangan = ['meteorit', 'satelit', 'komet', 'planet'][Math.floor(i / lebar + i % lebar + tahap) % 4];
+        const ikon = { meteorit: '🪨', satelit: '🛰️', komet: '☄️', planet: '🪐' }[rintangan];
+        sel.classList.add('maze-bintang-dinding', `maze-rintangan-${rintangan}`);
+        sel.textContent = ikon;
+        sel.setAttribute('aria-label', `Rintangan ${rintangan}, tidak bisa dilewati`);
+      } else sel.setAttribute('aria-label', 'Jalur kosong');
+      
+      if (i === dataLevel.mulai) sel.classList.add('maze-bintang-mulai');
+      if (i === dataLevel.tujuan) { sel.textContent = '⭐'; sel.setAttribute('aria-label', 'Bintang, tujuan'); }
+      if (i === posisi) { sel.textContent = '🧑‍🚀'; sel.classList.add('maze-bintang-pemain'); sel.setAttribute('aria-label', 'Penjelajah'); }
+      papan.appendChild(sel);
+    }
+  }
+
+  function gerak(a) {
+    if (selesai) return;
+    const x = posisi % lebar + a.dx;
+    const y = Math.floor(posisi / lebar) + a.dy;
+    const berikutnya = y * lebar + x;
+    if (x < 0 || x >= lebar || y < 0 || y >= tinggi || dinding.has(berikutnya)) {
+      panel.classList.remove('maze-bintang-bentur'); void panel.offsetWidth; panel.classList.add('maze-bintang-bentur');
+      status.textContent = 'Terhalang! Coba jalan lain.';
+      bicara('Terhalang! Coba jalan lain.');
+      return;
+    }
+    posisi = berikutnya; langkah++; gambar();
+    if (posisi === level[tahap].tujuan) {
+      selesai = true;
+      if (tahap < level.length - 1) {
+        status.textContent = `Berhasil! Level ${tahap + 1} selesai. Lanjut ke labirin berikutnya.`;
+        bicara(`Berhasil! Level ${tahap + 1} selesai.`);
+        const lanjut = document.createElement('button');
+        lanjut.type = 'button'; lanjut.className = 'maze-bintang-lanjut'; lanjut.textContent = 'Level berikutnya →';
+        panel.insertBefore(lanjut, status);
+        lanjut.addEventListener('click', () => {
+          tahap++; posisi = level[tahap].mulai; langkah = 0; selesai = false; setDinding();
+          lanjut.remove(); status.textContent = `Level ${tahap + 1} dari ${level.length}: ${level[tahap].nama}`;
+          gambar();
+        }, { once: true });
+      } else {
+        status.textContent = `Hebat! Semua ${level.length} level selesai. Bintang ditemukan dalam ${langkah} langkah!`;
+        bicara('Hebat! Kamu menyelesaikan semua lima level dan mendapat bintang!', klaimBintang);
+      }
+    } else status.textContent = `Langkah ${langkah}. Terus cari jalan menuju bintang!`;
+  }
+
+  arah.forEach(a => {
+    const tombol = document.createElement('button');
+    tombol.type = 'button'; tombol.className = 'petualangan-arah';
+    tombol.textContent = a.simbol; tombol.setAttribute('aria-label', `Gerak ${a.nama}`);
+    tombol.addEventListener('click', () => gerak(a));
+    kontrol.appendChild(tombol);
+  });
+  papan.addEventListener('click', event => {
+    const sel = event.target.closest('.maze-bintang-sel');
+    if (!sel || selesai) return;
+    const index = [...papan.children].indexOf(sel);
+    const dx = index % lebar - posisi % lebar;
+    const dy = Math.floor(index / lebar) - Math.floor(posisi / lebar);
+    const a = arah.find(item => item.dx === dx && item.dy === dy);
+    if (a) gerak(a);
+  });
+  const keyHandler = event => {
+    if (!elGameArea.isConnected || !elGameArea.classList.contains('maze-bintang-game')) {
+      document.removeEventListener('keydown', keyHandler);
+      return;
+    }
+    const a = arah.find(item => item.simbol === ({ ArrowUp: '⬆️', ArrowLeft: '⬅️', ArrowDown: '⬇️', ArrowRight: '➡️' })[event.key]);
+    if (a) { event.preventDefault(); gerak(a); }
+  };
+  document.addEventListener('keydown', keyHandler);
+  ulang.addEventListener('click', () => {
+    const lanjut = panel.querySelector('.maze-bintang-lanjut');
+    if (lanjut) lanjut.remove();
+    tahap = 0; posisi = level[0].mulai; langkah = 0; selesai = false; setDinding();
+    status.textContent = 'Mulai lagi dari Level 1. Cari jalan menuju bintang!'; gambar();
+  });
+  status.textContent = 'Ketuk tombol arah atau tekan tombol panah di keyboard.';
+  gambar();
+}
+
 function renderHewanBerbahaya() {
   const hewan = [
     { nama: 'Ular', gambar: 'ulat.png', bahaya: 'Bisa menggigit atau menyuntikkan bisa.' },
@@ -2051,6 +2355,10 @@ function klaimBintang() {
   if (!hariAktif) return;
   if (hariAktif.id === 'urutkan_ukuran' && !window.urutkanUkuranSelesai) {
     elPreview.textContent = 'Selesaikan semua tahap urutan dulu.';
+    return;
+  }
+  if (hariAktif.id === 'kuis_akhir' && !window.kuisAkhirSelesai) {
+    elPreview.textContent = 'Jawab semua soal sampai selesai dulu ya.';
     return;
   }
   if (!selesaiSet.has(hariAktif.id)) {

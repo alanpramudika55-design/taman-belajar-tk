@@ -82,6 +82,42 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
+.kuis-akhir {
+  display: block;
+  width: min(100%, 700px);
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 34px);
+  background: #fffdf7;
+  border: 2px solid #f1d99d;
+  border-radius: 24px;
+  text-align: left;
+}
+.kuis-kepala { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #3c4b5c; font-weight: 700; }
+.kuis-label { color: #864b00; }
+.kuis-nomor { font-variant-numeric: tabular-nums; }
+.kuis-progres { height: 10px; margin: 12px 0 26px; overflow: hidden; border-radius: 8px; background: #eee8db; }
+.kuis-progres span { display: block; height: 100%; border-radius: inherit; background: #18834a; transition: width 180ms ease; }
+.kuis-gambar { min-height: 140px; margin: 20px 0; display: grid; place-items: center; border-radius: 16px; background: #f3f7ed; color: #263b32; font-size: clamp(4rem, 13vw, 6rem); line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.kuis-tanya-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+.kuis-pertanyaan { margin: 0; color: #24344a; font-size: clamp(1.35rem, 4vw, 2rem); line-height: 1.3; }
+.kuis-dengar { flex: 0 0 auto; min-height: 44px; padding: 9px 14px; border: 2px solid #276749; border-radius: 12px; background: #fff; color: #1f5138; font: inherit; font-weight: 700; cursor: pointer; }
+.kuis-dengar:hover { background: #e9f5ed; }
+.kuis-dengar:active { transform: translateY(1px); }
+.kuis-dengar:focus-visible { outline: 3px solid #24344a; outline-offset: 3px; }
+.kuis-opsi { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.kuis-pilihan { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 16px; border: 2px solid #c6d5e2; border-radius: 14px; background: #fff; color: #24344a; text-align: left; overflow-wrap: anywhere; font: inherit; font-weight: 700; cursor: pointer; transition: background 140ms ease, border-color 140ms ease, transform 140ms ease; }
+.kuis-pilihan:hover { border-color: #2775a5; background: #f1f8fc; }
+.kuis-pilihan:active { transform: translateY(1px); }
+.kuis-pilihan:focus-visible { outline: 3px solid #24344a; outline-offset: 3px; }
+.kuis-huruf { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: #e9f0f4; }
+.kuis-benar { border-color: #16803c; background: #e6f6eb; }
+.kuis-benar .kuis-huruf { background: #c7ebd2; }
+.kuis-salah { border-color: #b42318; background: #fff0ee; }
+.kuis-salah .kuis-huruf { background: #f9d4d0; }
+.kuis-umpan { min-height: 1.5em; margin: 18px 0 0; color: #34495e; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .kuis-progres span, .kuis-pilihan { transition: none; } }
+@media (max-width: 480px) { .kuis-akhir { padding: 16px; border-radius: 18px; } .kuis-progres { margin-bottom: 20px; } .kuis-tanya-bar { align-items: flex-start; flex-direction: column; } }
+
 /* Grid 30 Hari di Beranda */
 .grid-hari {
   display: grid;
@@ -448,6 +484,182 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hewan-berbahaya-kartu { transition: none; }
 }
+#game-area:has(.hewan-berbahaya-kartu) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: stretch;
+}
+
+/* Hari 28: jelajah benda langit dan planet. */
+#game-area.planet-game { grid-template-columns: minmax(0, 1fr); }
+.planet-pembuka {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  border: 2px solid #a9a5f4;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #29296d, #5b4acb);
+  box-shadow: 0 6px 0 #322c80;
+  text-align: left;
+}
+.planet-pembuka > span { font-size: clamp(2.2rem, 8vw, 4rem); }
+.planet-kartu-area {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  width: 100%;
+}
+.planet-kartu {
+  min-width: 0;
+  min-height: 170px;
+  padding: 14px;
+  border: 2px solid #aaa5f1;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #f8f7ff, #e9eaff);
+  box-shadow: 0 6px 0 #aaa5d5, 0 10px 18px #35307820;
+  transition: transform .16s ease, background .16s ease;
+}
+.planet-kartu:hover { transform: translateY(-3px); }
+.planet-gambar {
+  display: grid; width: 92px; height: 92px; place-items: center; margin: 0 auto 10px;
+  border: 2px solid #ffffffb5; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, #a7a4ff 18%, #6359d9 62%, #312d88);
+  box-shadow: inset -8px -10px 14px #17164a70, 0 5px 12px #24205d35; font-size: 3.4rem;
+}
+.planet-matahari { background: radial-gradient(circle, #fff7ad 0 22%, #ffd037 42%, #ff8c24 70%, #ec4d33); box-shadow: 0 0 24px #ffb72b9c; }
+.planet-bulan { background: radial-gradient(circle at 33% 28%, #fff, #d9e3ff 48%, #7886bf 78%, #3c467d); }
+.planet-bintang { background: radial-gradient(circle, #fff8bc, #a7a4ff 40%, #42358f); }
+.planet-bumi { background: radial-gradient(circle at 35% 28%, #b9ffff, #349bdb 42%, #1761ad 72%, #17386e); }
+.planet-mars { background: radial-gradient(circle at 35% 28%, #ffd1a1, #ef704b 42%, #b94434 72%, #6b2e37); }
+.planet-jupiter { background: radial-gradient(circle at 38% 28%, #ffe6c2, #d99362 46%, #a85f45 72%, #573453); }
+.planet-saturnus { background: radial-gradient(circle at 38% 28%, #fff0ba, #e2bb69 44%, #ad7e4a 73%, #55435f); }
+.planet-roket { border-radius: 24px; background: radial-gradient(circle at 30% 25%, #f0edff, #756ce0 55%, #30266e); }
+@media (max-width: 500px) { .planet-gambar { width: 76px; height: 76px; font-size: 2.8rem; } }
+.planet-gambar-asli { object-fit: contain; padding: 0; }
+.planet-kartu .label { display: block; color: #302c68; font-weight: 800; }
+.planet-julukan { display: block; margin-top: 5px; color: #55527b; font-size: .9rem; }
+.planet-kartu.planet-dikenal {
+  border-color: #3eac71;
+  background: linear-gradient(155deg, #edfff3, #c8f5d7);
+  box-shadow: 0 6px 0 #6cb58a;
+}
+.planet-progres {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: #37336f;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) { .planet-kartu { transition: none; } }
+
+/* Hari 29: maze papan seragam dan kontrol sentuh. */
+#game-area.maze-bintang-game { grid-template-columns: minmax(0, 1fr); }
+.maze-bintang-panel {
+  grid-column: 1 / -1;
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 24px);
+  border: 3px solid #9e97ed;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #17173f, #29245f 55%, #173c64);
+  box-shadow: 0 8px 0 #322d75, 0 15px 30px #18174455;
+  color: #fff;
+  overflow: hidden;
+}
+.maze-bintang-panel::before {
+  content: '✦   ·   ✧      ·    ✦     ·    ✧';
+  display: block;
+  margin: 0 0 8px;
+  color: #e9e7ff;
+  letter-spacing: .45em;
+  font-size: clamp(.75rem, 3vw, 1.1rem);
+}
+.maze-bintang-panel.maze-tema-2 { background: linear-gradient(155deg, #15284d, #42346e 58%, #733b5e); }
+.maze-bintang-panel.maze-tema-3 { background: linear-gradient(155deg, #102d49, #245a72 58%, #343b72); }
+.maze-bintang-panel.maze-tema-4 { background: linear-gradient(155deg, #292052, #563366 58%, #8a4c58); }
+.maze-bintang-panel.maze-tema-5 { background: linear-gradient(155deg, #18334c, #276b6b 58%, #41613e); }
+.maze-bintang-level { color: #fff4bd; text-shadow: 0 2px 4px #0008; }
+.maze-bintang-papan {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  gap: 4px;
+  margin: 0 auto;
+  padding: 7px;
+  border: 4px solid #56775d;
+  border-radius: 18px;
+  background: #b8dfb5;
+  box-shadow: inset 0 3px 8px #354d3833, 0 5px 0 #426b4c;
+}
+.maze-bintang-sel {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #f3e7c8;
+  font-size: clamp(1rem, 5vw, 2rem);
+  user-select: none;
+}
+.maze-bintang-sel:nth-child(3n) { background: #e6f2cc; }
+.maze-bintang-sel.maze-bintang-dinding {
+  border: 1px solid #9db5ff;
+  background: linear-gradient(145deg, #6470a5, #303958);
+  box-shadow: inset 0 -4px 0 #232a49, 0 2px 4px #070b224d;
+  font-size: clamp(.72rem, 3.8vw, 1.45rem);
+  filter: saturate(.9);
+}
+.maze-bintang-sel.maze-rintangan-meteorit { background: radial-gradient(circle at 30% 25%, #968a90, #554e64 65%, #302b43); }
+.maze-bintang-sel.maze-rintangan-satelit { background: linear-gradient(145deg, #3d6690, #292f59); }
+.maze-bintang-sel.maze-rintangan-komet { background: radial-gradient(circle at 30% 30%, #7b5d91, #43325f 70%, #292347); }
+.maze-bintang-sel.maze-rintangan-planet { background: radial-gradient(circle at 30% 25%, #8e70a5, #55406f 65%, #30294c); }
+.maze-bintang-sel.maze-bintang-mulai { background: radial-gradient(circle, #b2f1ff, #557fbd); }
+.maze-bintang-sel.maze-bintang-pemain { background: radial-gradient(circle, #fff2a0, #e39d59); box-shadow: 0 0 12px #ffe277a6; }
+.maze-bintang-level { text-align: center; }
+.maze-bintang-status { color: #fff; text-shadow: 0 1px 3px #0008; }
+.maze-bintang-kontrol .petualangan-arah { box-shadow: 0 5px 0 #15548a, 0 0 12px #65c3ff33; }
+.maze-bintang-panel > .petualangan-ulang { box-shadow: 0 5px 0 #15548a; }
+.maze-bintang-kontrol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 340px);
+  margin: 18px auto 14px;
+}
+.maze-bintang-kontrol .petualangan-arah { min-height: 54px; touch-action: manipulation; }
+.maze-bintang-panel > .petualangan-ulang { display: block; margin: 0 auto; touch-action: manipulation; }
+.maze-bintang-level { margin: 4px 0 12px; color: #405b43; }
+.maze-bintang-lanjut {
+  display: block;
+  min-height: 48px;
+  margin: 12px auto 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#55cd7b, #28a852);
+  box-shadow: 0 5px 0 #218343;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+.maze-bintang-status { min-height: 1.5em; margin: 14px 0 0; color: #405b43; font-weight: 700; }
+.maze-bintang-bentur { animation: kelinci-bounce .35s ease; }
+@media (max-width: 480px) {
+  .maze-bintang-panel { padding: 10px; }
+  .maze-bintang-papan { gap: 2px; padding: 5px; border-width: 3px; }
+  .maze-bintang-sel { border-radius: 4px; }
+  .maze-bintang-kontrol { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .maze-bintang-bentur { animation: none; } }
+
+
 
 /* Game Hari 27: papan 4×4, urutan instruksi dan tombol ramah sentuh. */
 #game-area:has(.petualangan-panel) { grid-template-columns: minmax(0, 1fr); }
